@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我的身體，我來定義</title>
 <meta name="claude:search" content="國中健康教育九堂課的互動教案儀表板，粉紫放射線動漫風格。可拖曳比較學生手繪與AI動畫、觀看科技展影片並跳轉章節、逐堂切換教學流程與簡報、查看問卷數據、挑戰一題15秒健康題，以及瀏覽課堂照片與簡報圖庫。">
+<meta name="description" content="國中九年級健康教育互動教案：從身體意象、手繪角色到AI動畫，共9堂課，附簡報、課堂照片、問卷數據與教學修正。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="我的身體，我來定義：AI角色登場，健康由我主張">
+<meta property="og:description" content="國中九年級健康教育互動教案：從身體意象、手繪角色到AI動畫，共9堂課，附簡報、課堂照片、問卷數據與教學修正。">
+<meta property="og:url" content="https://apirallin-ops.github.io/my-body-my-definition/">
+<meta property="og:image" content="https://apirallin-ops.github.io/my-body-my-definition/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="學生手繪角色與AI動畫的對照圖">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap">
 <style>
@@ -38,6 +49,7 @@ h1 span{display:block;white-space:nowrap}
 #top .sub{margin-top:22px;color:#077f9f;font-size:clamp(21px,2.4vw,30px);font-weight:900;line-height:1.35}
 #top .who{margin-top:12px;max-width:34em;color:#51456f;font-weight:500}
 #top .who+.who{margin-top:6px;color:var(--ink);font-weight:700}
+.safe{margin-top:6px;font-size:15px;color:#51456f}
 .go{display:inline-flex;align-items:center;gap:12px;min-height:54px;margin-top:26px;padding:0 26px;background:var(--red);color:#fff;font-weight:900;font-size:19px;text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:.12s}
 .go:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .go::before{content:"";border:9px solid transparent;border-left:14px solid #fff;border-right:0}
@@ -75,7 +87,16 @@ h1 span{display:block;white-space:nowrap}
 .say{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding-top:32px;border-top:3px solid var(--ink)}
 .say p{color:#51456f;margin-top:6px}
 
+.ver{display:grid;grid-template-columns:1fr 1.35fr;margin-top:36px;border:3px solid var(--ink);background:#fff}
+.ver li{padding:16px 22px;color:#51456f}.ver li+li{background:var(--ink);color:#e2d8fb}
+.ver b{display:block;font-size:19px;color:var(--ink)}.ver li+li b{color:#fff}
+
 /* 九堂課主控台 */
+#plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:32px;background:var(--ink);border:3px solid var(--ink)}
+#plan a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;height:100%;padding:14px 18px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.5}
+#plan a:hover{background:var(--pale)}
+#plan i{grid-row:span 2;font-style:normal;font-weight:900;font-size:40px;line-height:1.2;color:var(--c)}
+#plan b{font-size:17px}#plan span{font-size:15px;color:var(--soft)}
 #lessons{background:radial-gradient(#e2d3fa 2px,transparent 2.6px) 0 0/32px 32px,var(--pale)}
 #tabs{display:grid;grid-template-columns:repeat(9,1fr);margin-top:36px;border:4px solid var(--ink);background:#fff}
 #tabs button{padding:10px 4px 8px;text-align:center;border-right:2px solid var(--ink);font-weight:900;font-size:clamp(22px,3vw,36px);line-height:1.1;border-bottom:8px solid var(--c)}
@@ -129,7 +150,8 @@ h1 span{display:block;white-space:nowrap}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--c)}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:500}
 .key span::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;background:var(--c);vertical-align:-1px}
-.stack{margin-top:26px}
+.card{margin-top:18px;padding:18px 20px 20px;border:3px solid var(--ink)}
+h4{margin:0;font-size:18px;font-weight:900;line-height:1.4}
 .stack p{font-weight:700;font-size:16px;margin-top:16px}
 .stack div{display:flex;gap:2px;height:34px;margin-top:6px}
 .stack div i{flex:var(--n);background:var(--c);color:var(--t,#fff);font-style:normal;font-weight:700;font-size:15px;display:grid;place-items:center}
@@ -149,13 +171,17 @@ h1 span{display:block;white-space:nowrap}
 #ans{margin-top:18px}
 #ans .zero{display:flex;align-items:center;gap:18px}
 #ans .zero b{flex:none;font-size:72px;font-weight:900;line-height:1;color:var(--red)}
-#ans .btn{margin-top:16px}
+#ans dl{margin-top:14px}#ans dt{font-weight:900}#ans dd{margin-bottom:10px}
+#ans .btn{margin-top:6px}
 
 /* 修正 */
 .fix{margin-top:40px;border-top:4px solid var(--ink)}
 .fix li{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px 36px;padding:26px 0;border-bottom:2px solid var(--line)}
 .fix p{color:var(--soft)}.fix p:last-child{color:var(--ink);font-weight:500}
 .fix p b{display:block;color:var(--ink)}.fix p:last-child b{color:var(--red)}
+
+.tag{display:table;margin-top:8px;padding:2px 12px;border:2px solid var(--ink);font-size:14px;font-weight:700}
+.tag.yes{background:var(--ink);color:#fff}.tag.mid{background:#ffd9e8}
 
 /* 圖庫 */
 #gallery{background:var(--cobalt);color:#fff}
@@ -187,6 +213,9 @@ h1 span{display:block;white-space:nowrap}
 .res li a{display:block;padding:11px 0;font-weight:500;line-height:1.5}
 .res h3{margin-bottom:12px}
 footer{background:var(--ink);color:#fff;padding-block:40px}
+footer .all{position:static;display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:24px;background:none;border:0}
+footer .all a{padding:8px 0;color:#fff;font-size:15px;font-weight:500;text-decoration:underline}
+footer .all a:hover{background:none;color:var(--sun)}
 footer p+p{margin-top:8px;color:#e2d8fb;font-size:15px}
 
 dialog{width:min(1200px,96vw);max-width:none;max-height:96vh;padding:0;border:4px solid #fff;background:var(--ink);color:#fff}
@@ -205,10 +234,11 @@ dialog button:hover{background:var(--sun)}
 #chap{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:170px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}#chap li{scroll-snap-align:start}
 #grid{grid-template-columns:repeat(2,1fr)}.issues{grid-template-columns:repeat(2,1fr)}
 .fix li{grid-template-columns:minmax(0,1fr)}
+#plan{grid-template-columns:repeat(2,minmax(0,1fr))}#plan li:last-child{grid-column:1/-1}
 }
 @media(max-width:600px){
 body{font-size:16px}
-.say,.issues,#expo .row{grid-template-columns:minmax(0,1fr)}
+.say,.issues,#expo .row,.ver,#plan{grid-template-columns:minmax(0,1fr)}#plan a{padding:10px 14px}
 #tabs small,#stages{display:none}#tabs button{min-height:54px}
 #verbs a small{display:none}
 #facts{gap:16px}#facts li{padding:12px 14px 14px;font-size:15px;border-radius:18px;box-shadow:5px 5px 0 #1bb5d8}
@@ -222,7 +252,7 @@ body{font-size:16px}
 </head>
 <body>
 <nav aria-label="頁面章節"><div class="wrap">
-<a href="#top">首頁</a><a href="#expo">科技展影片</a><a href="#lessons">九堂課</a><a href="#proof">學習數據</a><a href="#quiz">挑戰題</a><a href="#fixes">教學修正</a><a href="#gallery">照片與簡報</a><a href="#map">課綱對應</a><a href="#links">教學資源</a>
+<a href="#top">首頁</a><a href="#expo">科技展影片</a><a href="#lessons">九堂課</a><a href="#proof">學習數據</a><a href="#quiz">挑戰與修正</a><a href="#gallery">照片與簡報</a><a href="#map">素養與資源</a>
 </div></nav>
 
 <header id="top">
@@ -233,6 +263,7 @@ body{font-size:16px}
 <p class="sub">AI角色登場，健康由我主張</p>
 <p class="who">9堂課，從身體意象出發，經過測量、手繪角色、AI動畫與影展，走到健康共學與資訊圖創作。核心提問：我如何理解自己的身體、尊重彼此的差異，並運用科技與健康知識，做出照顧自己的選擇？</p>
 <p class="who">教案設計：林佳樺老師</p>
+<p class="safe">課堂照片已遮蔽學生臉部，作品與紀錄已去除姓名。</p>
 <a class="go" href="#expo" id="play">看科技展影片</a>
 </div>
 <figure>
@@ -266,15 +297,19 @@ body{font-size:16px}
 <p style="margin-top:20px;font-weight:700">學生作品畫面中的角色皆為學生親手繪製，圖上標示線為測量與繪圖過程；章節縮圖的圍度數字已遮蔽以保護隱私。</p>
 <div class="say">
 <div><h3>手繪在前，AI在後</h3><p>學生先完成中心線、四條橫線與八項造型，AI負責讓角色動起來。</p></div>
-<div><h3>九種風格系列</h3><p>神鬼傳奇、變型金剛、可愛小公主、帥氣型男、祖靈神廟、賽德克巴萊、開心小丑、羅浮宮與埃及。</p></div>
+<div><h3>九種風格系列</h3><p>神鬼傳奇、變形金剛、可愛小公主、帥氣型男、祖靈神廟、賽德克巴萊、開心小丑、羅浮宮與埃及。</p></div>
 <div><h3>生成完成，創作者把關</h3><p>對照原圖檢查服裝、配色、配件與動作，有落差就寫下提示詞怎麼改。</p></div>
 </div>
-<p class="note" style="margin-top:28px">影片製作時課程為八堂，後續新增第九堂「創一創」，下方呈現完整九堂。</p>
+<ol class="ver" aria-label="課程版本">
+<li><b>影片裡的版本：8堂課</b>2026年11月14日科技展播放，課程到第八堂「闖一闖」。</li>
+<li><b>現在的完整版：9堂課</b>影片完成後新增第九堂「創一創：AI健康美學設計師」，本網頁呈現完整九堂。</li>
+</ol>
 </div></section>
 
 <section id="lessons" class="band"><div class="wrap">
 <h2>九堂課，從想一想走到創一創</h2>
-<p class="lead">點選一堂課，看簡報、照片與45分鐘的教學流程。</p>
+<p class="lead">先看每堂的核心任務與產出，點選後再看簡報、照片與45分鐘的教學流程。</p>
+<ol id="plan"></ol>
 <div id="tabs" role="tablist" aria-label="九堂課"></div>
 <div id="stages" aria-hidden="true"><span style="--c:#6a48ee">認識自己：覺察與判讀</span><span style="--c:#d81b72">表達自己：創作與協作</span><span style="--c:#077f9f">尊重彼此</span><span style="--c:#8a2fa8">照顧自己：共學與應用</span></div>
 <div id="panel" role="tabpanel" tabindex="-1"></div>
@@ -289,11 +324,13 @@ body{font-size:16px}
 <p class="note">四班共120人，回收109份，回收率約91%。本問卷未實施前測，僅呈現學生課後的看法，不能推論為課程造成的改變。百分比以109人為分母，各題只列部分選項；比例合計超過100%的題目為複選。</p>
 <p class="note" style="margin-top:8px">「健康行動意向」為單選題，題目是「我願意優先實踐哪一項健康行動？」18.3%代表學生把正向欣賞身體列為優先行動，不代表只有18.3%的學生能欣賞自己的身體。</p></div>
 <div><h3>第九堂回饋問卷，905班30份</h3>
-<p style="margin-top:12px">24位學生當堂至少成功生成一次圖片，6位尚未成功。</p>
+<div class="card"><h4>第一題組：當堂成功生成幾次圖片？</h4><p class="note">分母：30位學生，每個圓點代表1位</p>
+<p style="margin-top:10px">24位學生當堂至少成功生成一次圖片，6位尚未成功。</p>
 <div class="dots" id="dots" role="img" aria-label="30位學生：18位生成1次，4位2次，2位3次，6位尚未成功"></div>
-<div class="key"><span style="--c:#b9a5fa">1次，18位</span><span style="--c:#6a48ee">2次，4位</span><span style="--c:#2a2148">3次，2位</span><span style="--c:#d81b72">尚未成功，6位</span></div>
+<div class="key"><span style="--c:#b9a5fa">1次，18位</span><span style="--c:#6a48ee">2次，4位</span><span style="--c:#2a2148">3次，2位</span><span style="--c:#d81b72">尚未成功，6位</span></div></div>
+<div class="card"><h4>第二題組：學習收穫</h4><p class="note">分母：每題都是30位學生，數字為人數</p>
 <div class="stack" id="stack"></div>
-<div class="key" style="margin-top:14px"><span style="--c:#2a2148">非常同意</span><span style="--c:#6a48ee">同意</span><span style="--c:#ddd3ec">普通</span><span style="--c:#d81b72">非常不同意</span><span style="--c:#a59bb8">未體驗</span></div>
+<div class="key" style="margin-top:14px"><span style="--c:#2a2148">非常同意</span><span style="--c:#6a48ee">同意</span><span style="--c:#ddd3ec">普通</span><span style="--c:#d81b72">非常不同意</span><span style="--c:#a59bb8">未體驗</span></div></div>
 </div></div>
 </div></section>
 
@@ -305,13 +342,13 @@ body{font-size:16px}
 
 <section id="fixes" class="band"><div class="wrap">
 <h2>教完之後，老師改了什麼</h2>
-<p class="lead">教學省思裡最值得同行參考的五個調整，包含尚未實施的部分。</p>
+<p class="lead">五個最值得同行參考的調整。標籤說明目前做到哪裡，參考時請留意哪些還沒有在課堂上驗證。</p>
 <ul class="fix">
-<li><h3>不公開，也該同分</h3><p><b>實施當時</b>公開展示加10分，不公開而寫心得加2分。8分差距可能讓學生為成績勉強同意。</p><p><b>課後修正</b>公開展示與創作心得擇一，同樣加10分，不重複計分。</p></li>
-<li><h3>操作卡關，分段帶</h3><p><b>實施初期</b>一堂課約一半學生成功提交，卡在登入、生成、下載與上傳等不同環節。</p><p><b>後續班級</b>分階段說明任務，加入限時加分與同儕協助，未成功提交者降至個位數。改善原因不全歸於加分。</p></li>
-<li><h3>題目本身也要檢查</h3><p><b>原題</b>「最容易」沒有說明份量，選項把食物和油品混在一起，比較基準不一致。</p><p><b>擬修改</b>四個選項都改為植物油、限定相同份量，並請學生寫下選擇理由。</p></li>
-<li><h3>教育帳號不等於家長同意</h3><p><b>本次不足</b>以教育信箱登入ChatGPT與Grok，未另外取得家長同意。</p><p><b>後續精進，尚未實施</b>課前確認年齡規定並取得書面同意；未取得者改做紙本分鏡或提示詞設計，評分標準相同。</p></li>
-<li><h3>遊戲排名，不等於學習評價</h3><p><b>實施當時</b>以限時作答、排名與獎勵提高參與。排名只看答題，不涉及身材或測量數據。</p><p><b>後續精進，尚未實施</b>依題目難度調整作答秒數，保留共同錯題的討論時間；獎勵除了前三名，也肯定進步、認真訂正與團隊合作。</p></li>
+<li><h3>不公開，也該同分<span class="tag mid">規則已修正，下次適用</span></h3><p><b>實施當時</b>公開展示加10分，不公開而寫心得加2分。8分差距可能讓學生為成績勉強同意。</p><p><b>課後修正</b>公開展示與創作心得擇一，同樣加10分，不重複計分。</p></li>
+<li><h3>操作卡關，分段帶<span class="tag yes">已實施</span></h3><p><b>實施初期</b>一堂課約一半學生成功提交，卡在登入、生成、下載與上傳等不同環節。</p><p><b>後續班級</b>分階段說明任務，加入限時加分與同儕協助，未成功提交者降至個位數。改善原因不全歸於加分。</p></li>
+<li><h3>題目本身也要檢查<span class="tag mid">新題已擬定，尚未實施</span></h3><p><b>原題</b>「最容易」沒有說明份量，選項把食物和油品混在一起，比較基準不一致。</p><p><b>擬修改</b>四個選項都改為植物油、限定相同份量，並請學生寫下選擇理由。</p></li>
+<li><h3>教育帳號不等於家長同意<span class="tag no">規劃中</span></h3><p><b>本次不足</b>以教育信箱登入ChatGPT與Grok，未另外取得家長同意。</p><p><b>後續精進</b>課前確認年齡規定並取得書面同意；未取得者改做紙本分鏡或提示詞設計，評分標準相同。</p></li>
+<li><h3>遊戲排名，不等於學習評價<span class="tag no">規劃中</span></h3><p><b>實施當時</b>以限時作答、排名與獎勵提高參與。排名只看答題，不涉及身材或測量數據。</p><p><b>後續精進</b>依題目難度調整作答秒數，保留共同錯題的討論時間；獎勵除了前三名，也肯定進步、認真訂正與團隊合作。</p></li>
 </ul>
 </div></section>
 
@@ -347,7 +384,7 @@ body{font-size:16px}
 </div>
 </div></section>
 </main>
-<footer><div class="wrap"><p><b>欣賞自己，尊重他人；AI幫忙，我來判斷。</b></p><p>教案設計：新北市立忠孝國中林佳樺老師。教材改編自翰林版國中健康教育「身體意象」單元。</p><p>學生照片皆已遮蔽臉部，作品與紀錄已去除姓名。</p></div></footer>
+<footer><div class="wrap"><nav class="all" aria-label="所有章節"><a href="#top">回到首頁</a><a href="#expo">科技展影片</a><a href="#lessons">九堂課</a><a href="#proof">學習數據</a><a href="#quiz">挑戰題</a><a href="#fixes">教學修正</a><a href="#gallery">照片與簡報</a><a href="#map">課綱對應</a><a href="#links">教學資源</a></nav><p><b>欣賞自己，尊重他人；AI幫忙，我來判斷。</b></p><p>教案設計：新北市立忠孝國中林佳樺老師。教材改編自翰林版國中健康教育「身體意象」單元。</p><p>學生照片皆已遮蔽臉部，作品與紀錄已去除姓名。</p></div></footer>
 
 <dialog id="box" aria-label="圖片放大檢視"><img alt=""><div><p></p><button id="pv" aria-label="上一張">上一張</button><button id="nx" aria-label="下一張">下一張</button><button id="cl">關閉</button></div></dialog>
 
@@ -477,6 +514,10 @@ r:['漂亮不等於正確','學生對照原始資料，查核專業名詞、數�
 
 $('#verbs').innerHTML=L.map((l,i)=>`<a href="#lesson-${i+1}" aria-label="第${i+1}堂 ${l.v}一${l.v}：${l.t}">${l.v}<small>第${i+1}堂</small></a>`).join('');
 
+// 核心任務與產出
+const O=[['覺察別人與自己眼中的我','體型觀察學習單'],['量圍度，算BMI與腰臀比','身體圍度紀錄'],['把測量數據變成角色輪廓','手繪角色與設計理念'],['把手繪角色轉成AI動畫','AI角色影片'],['決定分享範圍，給友善回饋','反思表單與同儕留言'],['看影片摘重點，分工整理','小組心智圖'],['用心智圖說出健康主張','小組報告與五個重點筆記'],['在挑戰賽中檢查健康迷思','作答紀錄與錯題診斷'],['把健康知識變成圖像','AI健康資訊圖']];
+$('#plan').innerHTML=O.map(([k,o],i)=>`<li><a href="#lesson-${i+1}" style="--c:${S[L[i].g]}" aria-label="第${i+1}堂：${k}。產出：${o}"><i>${L[i].v}</i><b>${k}</b><span>產出：${o}</span></a></li>`).join('');
+
 // 手繪／動畫對照
 const cmp=$('#cmp'),wipe=$('#wipe'),setX=v=>cmp.style.setProperty('--x',v+'%');
 let touched=false;
@@ -546,7 +587,7 @@ const ask=k=>{const q=Q[k];$('#q').innerHTML=`<h3>${q.t}</h3><div id="clock"><i>
 const t0=Date.now();clearInterval(timer);timer=setInterval(()=>{const r=15-(Date.now()-t0)/1000;$('#clock i').style.width=Math.max(r,0)/15*100+'%';if(r<=0)done(-1)},100);
 const done=i=>{clearInterval(timer);$$('#q ol button').forEach((b,j)=>{b.disabled=true;if(j===2)b.className='ok';else if(j===i)b.className='no'});
 const head=i<0?'時間到。預設答案是椰子油。':i===2?'答對了，是椰子油。':'預設答案是椰子油。';
-$('#ans').innerHTML=k?`<p><b>${head}</b>四個選項都是植物油、份量相同，學生可以從營養標示找到判斷依據。這是老師擬定的修改版，尚未實施。</p><button class="btn" id="again">重新挑戰</button>`:`<p><b>${head}</b></p><div class="zero"><b>0%</b><p>有班級沒有人答對，其他班級的答對率也都未過半。</p></div><p>老師回頭檢查，發現題目的份量與比較基準不清楚，於是重新擬題。</p><button class="btn" id="again">試試修改後的題目</button>`;
+$('#ans').innerHTML=k?`<p><b>${head}</b>椰子油的飽和脂肪含量在四種油裡最高。四個選項都是植物油、份量相同，學生可以從營養標示找到判斷依據。這是老師擬定的修改版，尚未實施。</p><button class="btn" id="again">重新挑戰</button>`:`<p><b>${head}</b></p><div class="zero"><b>0%</b><p>有班級沒有人答對，其他班級的答對率也都未過半。</p></div><dl><dt>解析</dt><dd>椰子油的脂肪大多是飽和脂肪，長期攝取過多，較可能使血液中的LDL膽固醇上升。魚類、堅果與多數種子油則以不飽和脂肪為主。</dd><dt>原題的盲點</dt><dd>「最容易」沒有說明份量，選項又把食物和油品混在一起比較；「讓肝臟產生更多LDL」的說法也不夠精確。</dd></dl><button class="btn" id="again">試試修改後的題目</button>`;
 $('#again').onclick=()=>k?intro():ask(1)};
 $$('#q ol button').forEach((b,i)=>b.onclick=()=>done(i))};
 intro();
@@ -571,7 +612,7 @@ $('#canva').innerHTML=L.map((l,i)=>l.link?`<li><a href="${l.link}">第${i+1}堂 
 // 導覽標示與連結
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#lesson-"]');if(a&&a.hash===location.hash){e.preventDefault();route()}});
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('body>nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+({fixes:'quiz',links:'map'}[e.target.id]||e.target.id)))}),{rootMargin:'-45% 0px -50%'});
 $$('header[id],section[id]').forEach(s=>spy.observe(s));
 if(location.hash.startsWith('#lesson-'))route();
 }
