@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的身體，我來定義</title>
+<meta name="claude:search" content="國中健康教育九堂課的互動教案儀表板，粉紫放射線動漫風格。可拖曳比較學生手繪與AI動畫、觀看科技展影片並跳轉章節、逐堂切換教學流程與簡報、查看問卷數據、挑戰一題15秒健康題，以及瀏覽課堂照片與簡報圖庫。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a2148;--cobalt:#6a48ee;--pale:#f5edff;--red:#d81b72;--sun:#ffd23e;--soft:#5c5078;--line:#dccff2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:54px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Chiron GoRound TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.15;font-weight:900;text-wrap:balance}
+h3{font-size:22px;line-height:1.35;font-weight:900}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:var(--cobalt);text-underline-offset:4px}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.lead{max-width:40em;margin-top:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 14px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+nav a:hover,nav a.on{background:var(--ink);color:#fff}
+
+/* 首頁：粉白底、放射線與網點 */
+#top{--ink:#2a2148;--red:#6a48ee;position:relative;overflow:hidden;color:var(--ink);background:radial-gradient(#e6dcfb 2px,transparent 2.6px) 0 0/32px 32px,repeating-conic-gradient(from 4deg at 108% -12%,#f1e6fc 0 2.6deg,#fff6fa 2.6deg 9deg)}
+#top .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,3vw,36px) 14px}
+h1{font-size:clamp(46px,7.3vw,98px);line-height:1.06;font-weight:900;letter-spacing:-.02em;text-shadow:.03em .03em 0 #ff5fa2,.06em .06em 0 #ff5fa2}
+h1 span{display:block;white-space:nowrap}
+.badge{display:inline-block;margin:0 0 22px 8px;padding:7px 24px;background:var(--red);color:#fff;font-weight:900;font-size:clamp(16px,1.6vw,20px);line-height:1.5;border-radius:6px;transform:skewX(-10deg)}
+#top .sub{margin-top:22px;color:#077f9f;font-size:clamp(21px,2.4vw,30px);font-weight:900;line-height:1.35}
+#top .who{margin-top:12px;max-width:34em;color:#51456f;font-weight:500}
+#top .who+.who{margin-top:6px;color:var(--ink);font-weight:700}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:54px;margin-top:26px;padding:0 26px;background:var(--red);color:#fff;font-weight:900;font-size:19px;text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:.12s}
+.go:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.go::before{content:"";border:9px solid transparent;border-left:14px solid #fff;border-right:0}
+
+#cmp{position:relative;aspect-ratio:1/1;margin-inline:auto;width:100%;max-width:min(560px,calc(100vh - 300px));min-width:min(100%,330px);background:#fdfdfd;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);overflow:hidden;touch-action:pan-y;transform:rotate(1.2deg);--x:50%}
+#cmp img,#cmp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+#cmp img{clip-path:polygon(0 0,calc(var(--x) + 3%) 0,calc(var(--x) - 3%) 100%,0 100%)}
+#cmp i{position:absolute;inset:0;background:var(--ink);clip-path:polygon(calc(var(--x) + 2.5%) 0,calc(var(--x) + 3.6%) 0,calc(var(--x) - 2.4%) 100%,calc(var(--x) - 3.5%) 100%)}
+#cmp b{position:absolute;bottom:14px;padding:3px 14px;background:var(--ink);color:#fff;font-size:16px}
+#cmp b:first-of-type{left:14px}#cmp b:last-of-type{right:14px;background:var(--red)}
+#cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#cmp:focus-within{outline:4px solid var(--sun)}
+.knob{position:absolute;left:var(--x);top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--sun);border:4px solid var(--ink);pointer-events:none;display:grid;place-items:center}
+.cap{text-align:center;margin-top:24px;font-size:15px;font-weight:500;color:var(--ink)}
+#verbs{position:relative;display:grid;grid-template-columns:repeat(9,1fr);max-width:1240px;margin:auto;padding:0 clamp(8px,3vw,32px) 28px}
+#verbs a{display:block;text-align:center;color:var(--ink);text-decoration:none;font-weight:900;font-size:clamp(30px,6.4vw,82px);line-height:1.15;transition:transform .15s,color .15s}
+#verbs a small{display:block;font-size:14px;font-weight:700;line-height:1.5}
+#verbs a:hover{transform:translateY(-8px);color:var(--red)}
+
+#facts{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1240px;margin:auto;padding:8px clamp(16px,3vw,32px) 52px}
+#facts li{padding:16px 22px 18px;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 #1bb5d8;color:#51456f;font-weight:500;font-size:16px;line-height:1.55}
+#facts b{display:block;color:#e5307c;font-size:clamp(32px,3.6vw,44px);font-weight:900;line-height:1.25}
+
+/* 影片 */
+#expo{background:radial-gradient(#ecdffb 2px,transparent 2.6px) 0 0/32px 32px,#fff6fa}
+#expo .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+#vid{width:100%;aspect-ratio:16/9;margin-top:28px;background:#000;border:5px solid var(--ink);border-radius:26px;box-shadow:14px 14px 0 #ff5fa2}
+#chap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:36px}
+#chap button{display:block;width:100%;font-size:15px;line-height:1.4;font-weight:700}
+#chap img{width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--ink);border-radius:12px;margin-bottom:8px}
+#chap button:hover img{border-color:var(--red)}
+#chap [aria-current=true] img{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+#chap [aria-current=true]{color:var(--red)}
+#chap time{display:block;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.say{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding-top:32px;border-top:3px solid var(--ink)}
+.say p{color:#51456f;margin-top:6px}
+
+/* 九堂課主控台 */
+#lessons{background:radial-gradient(#e2d3fa 2px,transparent 2.6px) 0 0/32px 32px,var(--pale)}
+#tabs{display:grid;grid-template-columns:repeat(9,1fr);margin-top:36px;border:4px solid var(--ink);background:#fff}
+#tabs button{padding:10px 4px 8px;text-align:center;border-right:2px solid var(--ink);font-weight:900;font-size:clamp(22px,3vw,36px);line-height:1.1;border-bottom:8px solid var(--c)}
+#tabs button:last-child{border-right:0}
+#tabs small{display:block;font-size:14px;font-weight:500;margin-top:4px}
+#tabs [aria-selected=true]{background:var(--c);color:#fff}
+#tabs button:not([aria-selected=true]):hover{background:var(--pale)}
+#stages{display:grid;grid-template-columns:2fr 2fr 1fr 4fr;font-size:15px;font-weight:700;margin-top:8px;gap:4px}
+#stages span{color:var(--c);line-height:1.35}
+#panel{background:#fff;border:4px solid var(--ink);margin-top:18px}
+#panel .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#panel .cover{display:block;width:100%;height:100%;background:var(--c);border-right:4px solid var(--ink)}
+#panel .cover img{width:100%;height:100%;min-height:280px;max-height:470px;object-fit:cover}
+#panel .cover.fit img{object-fit:contain}
+#panel .txt{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+#panel .txt h3{font-size:clamp(26px,3vw,38px);line-height:1.2}
+#panel .txt .k{color:var(--c);font-weight:900}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools li{padding:2px 12px;background:var(--pale);font-size:15px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--cobalt)}
+.flow{padding:clamp(20px,3vw,32px);border-top:4px solid var(--ink)}
+.flow .bar{display:flex;margin-top:14px;gap:3px}
+.flow .bar button{flex:var(--m) 1 0;min-height:62px;padding:6px 4px;background:color-mix(in srgb,var(--c) 16%,#fff);font-weight:900;font-size:20px;line-height:1.1;text-align:center}
+.flow .bar button small{display:block;font-size:14px;font-weight:500}
+.flow .bar button:hover{background:color-mix(in srgb,var(--c) 32%,#fff)}
+.flow .bar [aria-pressed=true]{background:var(--c);color:#fff}
+#step{margin-top:16px;min-height:6.4em;max-width:46em}
+#step b{font-size:20px;display:block}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:start;scroll-padding-inline:clamp(20px,3vw,32px);padding:0 clamp(20px,3vw,32px) 24px}
+.shot{scroll-snap-align:start;display:block;width:100%;font-size:15px;line-height:1.5}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--pale);margin-bottom:8px}
+.shot.fit img{object-fit:contain}
+.shot:hover img{outline:4px solid var(--sun);outline-offset:-4px}
+.think{padding:clamp(20px,3vw,32px);background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px 40px}
+.think p{color:#e2d8fb}
+
+/* 證據 */
+#proof .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:44px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.pick button{min-height:44px;padding:0 16px;border:2px solid var(--ink);font-size:16px;font-weight:700}
+.pick button:hover{background:var(--pale)}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
+#bars li{margin-bottom:18px}
+#bars div{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+#bars b{font-size:30px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+#bars i{display:block;height:20px;background:var(--pale)}
+#bars i::after{content:"";display:block;height:100%;width:var(--w);background:var(--cobalt);animation:grow .5s ease-out}
+@keyframes grow{from{width:0}}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:18px 0 12px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--c)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:500}
+.key span::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;background:var(--c);vertical-align:-1px}
+.stack{margin-top:26px}
+.stack p{font-weight:700;font-size:16px;margin-top:16px}
+.stack div{display:flex;gap:2px;height:34px;margin-top:6px}
+.stack div i{flex:var(--n);background:var(--c);color:var(--t,#fff);font-style:normal;font-weight:700;font-size:15px;display:grid;place-items:center}
+
+/* 挑戰題 */
+#quiz{background:#ffc4de}
+#quiz .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+#quiz .lead,#quiz .note{color:var(--ink)}
+#q{background:#fff;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:clamp(20px,3vw,34px)}
+#q ol{display:grid;gap:10px;margin-top:18px}
+#q ol button{width:100%;min-height:54px;padding:8px 18px;border:3px solid var(--ink);font-weight:700;font-size:19px}
+#q ol button:hover:not(:disabled){background:var(--pale)}
+#q ol button:disabled{cursor:default}
+#q .ok{background:var(--cobalt);color:#fff}#q .no{background:#ffd9e8}
+#clock{height:14px;margin-top:18px;background:var(--pale)}
+#clock i{display:block;height:100%;width:100%;background:var(--red)}
+#ans{margin-top:18px}
+#ans .zero{display:flex;align-items:center;gap:18px}
+#ans .zero b{flex:none;font-size:72px;font-weight:900;line-height:1;color:var(--red)}
+#ans .btn{margin-top:16px}
+
+/* 修正 */
+.fix{margin-top:40px;border-top:4px solid var(--ink)}
+.fix li{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px 36px;padding:26px 0;border-bottom:2px solid var(--line)}
+.fix p{color:var(--soft)}.fix p:last-child{color:var(--ink);font-weight:500}
+.fix p b{display:block;color:var(--ink)}.fix p:last-child b{color:var(--red)}
+
+/* 圖庫 */
+#gallery{background:var(--cobalt);color:#fff}
+#gallery .lead{color:#f3edff}
+#gallery .pick button{border-color:#fff}#gallery .pick button:hover{background:#5334cf}
+#gallery .pick [aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#grid button{position:relative;background:var(--ink);overflow:hidden;aspect-ratio:4/3}
+#grid .big{grid-column:span 2;grid-row:span 2}
+#grid img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+#grid button:hover img{transform:scale(1.04)}
+#grid span{position:absolute;inset:auto 0 0;padding:6px 12px;background:var(--ink);font-size:14px;line-height:1.45}
+#more{margin-top:24px;background:#fff;color:var(--ink)}#more:hover{background:var(--sun)}
+
+/* 素養 */
+#map table{width:100%;border-collapse:collapse;margin-top:34px;table-layout:fixed}
+#map th,#map td{border:2px solid var(--line);padding:0;text-align:center;height:58px}
+#map thead th{font-size:clamp(18px,2.4vw,28px);font-weight:900}
+#map th:first-child{width:36%;text-align:left;padding:8px 14px;font-size:16px;line-height:1.45;font-weight:500}
+#map th b{font-weight:900}
+#map td a{display:block;height:58px;background:var(--c)}
+#map td a:hover{background:var(--sun)}
+.issues{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px;margin-top:44px}
+.issues p{color:var(--soft)}
+
+#links{background:radial-gradient(#e2d3fa 2px,transparent 2.6px) 0 0/32px 32px,var(--pale)}
+.res{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px 56px;margin-top:34px}
+.res li{border-top:2px solid var(--line)}
+.res li a{display:block;padding:11px 0;font-weight:500;line-height:1.5}
+.res h3{margin-bottom:12px}
+footer{background:var(--ink);color:#fff;padding-block:40px}
+footer p+p{margin-top:8px;color:#e2d8fb;font-size:15px}
+
+dialog{width:min(1200px,96vw);max-width:none;max-height:96vh;padding:0;border:4px solid #fff;background:var(--ink);color:#fff}
+dialog::backdrop{background:rgb(28 18 56/.88)}
+dialog img{width:100%;height:min(74vh,860px);object-fit:contain;background:#fff}
+dialog div{display:flex;align-items:center;gap:10px;padding:12px 16px}
+dialog p{flex:1;font-size:16px;line-height:1.5}
+dialog button{min-width:48px;min-height:48px;padding:0 14px;background:#fff;color:var(--ink);font-weight:900;flex:none}
+dialog button:hover{background:var(--sun)}
+
+@media(max-width:900px){
+#top .wrap,#panel .top,#proof .two,#quiz .wrap,.think,.res{grid-template-columns:minmax(0,1fr)}
+#cmp{max-width:440px}
+#facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#panel .cover{border-right:0;border-bottom:4px solid var(--ink)}#panel .cover img{min-height:0;aspect-ratio:16/9}
+#chap{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:170px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}#chap li{scroll-snap-align:start}
+#grid{grid-template-columns:repeat(2,1fr)}.issues{grid-template-columns:repeat(2,1fr)}
+.fix li{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.say,.issues,#expo .row{grid-template-columns:minmax(0,1fr)}
+#tabs small,#stages{display:none}#tabs button{min-height:54px}
+#verbs a small{display:none}
+#facts{gap:16px}#facts li{padding:12px 14px 14px;font-size:15px;border-radius:18px;box-shadow:5px 5px 0 #1bb5d8}
+.flow .bar button small{display:none}
+#grid span{position:static;display:none}
+#map th:first-child{width:40%;padding:6px;font-size:13px}
+#cmp{box-shadow:7px 7px 0 var(--ink)}#q{box-shadow:6px 6px 0 var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="頁面章節"><div class="wrap">
+<a href="#top">首頁</a><a href="#expo">科技展影片</a><a href="#lessons">九堂課</a><a href="#proof">學習數據</a><a href="#quiz">挑戰題</a><a href="#fixes">教學修正</a><a href="#gallery">照片與簡報</a><a href="#map">課綱對應</a><a href="#links">教學資源</a>
+</div></nav>
+
+<header id="top">
+<div class="wrap">
+<div>
+<p class="badge">新北市立忠孝國中｜九年級健康教育</p>
+<h1><span>我的身體，</span><span>我來定義</span></h1>
+<p class="sub">AI角色登場，健康由我主張</p>
+<p class="who">9堂課，從身體意象出發，經過測量、手繪角色、AI動畫與影展，走到健康共學與資訊圖創作。核心提問：我如何理解自己的身體、尊重彼此的差異，並運用科技與健康知識，做出照顧自己的選擇？</p>
+<p class="who">教案設計：林佳樺老師</p>
+<a class="go" href="#expo" id="play">看科技展影片</a>
+</div>
+<figure>
+<div id="cmp">
+<video src="hero.mp4" muted loop playsinline autoplay aria-label="AI生成的角色動畫，角色揮手、比愛心"></video>
+<img src="img/sketch.jpg" alt="學生以彩色鉛筆手繪的長髮角色">
+<i></i><b>手繪原圖</b><b>AI動畫</b>
+<span class="knob"><svg width="26" height="16" viewBox="0 0 26 16" fill="#2a2148"><path d="M8 0v16L0 8zM18 0v16l8-8z"/></svg></span>
+<input id="wipe" type="range" min="4" max="96" value="50" aria-label="左右拖曳，比較手繪原圖與AI動畫">
+</div>
+<figcaption class="cap">左右拖曳：哪些特色保留下來？哪些地方不同？</figcaption>
+</figure>
+</div>
+<div id="verbs" aria-label="前往各堂課"></div>
+<ul id="facts">
+<li><b>9 堂</b>每堂45分鐘，共405分鐘</li>
+<li><b>4 班</b>903、904、905、909</li>
+<li><b>120 人</b>九年級學生</li>
+<li><b>8 種</b>數位工具協作（HiTeach、Padlet、因材網等）</li>
+</ul>
+</header>
+
+<main>
+<section id="expo" class="band"><div class="wrap">
+<div class="row"><div>
+<h2>科技展影片介紹</h2>
+<p class="lead">2026年11月14日科技展播放版，約2分17秒，可直接在此觀看。</p></div>
+<button class="go" id="play2" style="margin:0">播放影片</button></div>
+<video id="vid" controls playsinline preload="metadata" poster="img/poster.jpg" src="expo.mp4">你的瀏覽器無法播放這部影片。</video>
+<ol id="chap"></ol>
+<p style="margin-top:20px;font-weight:700">學生作品畫面中的角色皆為學生親手繪製，圖上標示線為測量與繪圖過程；章節縮圖的圍度數字已遮蔽以保護隱私。</p>
+<div class="say">
+<div><h3>手繪在前，AI在後</h3><p>學生先完成中心線、四條橫線與八項造型，AI負責讓角色動起來。</p></div>
+<div><h3>九種風格系列</h3><p>神鬼傳奇、變型金剛、可愛小公主、帥氣型男、祖靈神廟、賽德克巴萊、開心小丑、羅浮宮與埃及。</p></div>
+<div><h3>生成完成，創作者把關</h3><p>對照原圖檢查服裝、配色、配件與動作，有落差就寫下提示詞怎麼改。</p></div>
+</div>
+<p class="note" style="margin-top:28px">影片製作時課程為八堂，後續新增第九堂「創一創」，下方呈現完整九堂。</p>
+</div></section>
+
+<section id="lessons" class="band"><div class="wrap">
+<h2>九堂課，從想一想走到創一創</h2>
+<p class="lead">點選一堂課，看簡報、照片與45分鐘的教學流程。</p>
+<div id="tabs" role="tablist" aria-label="九堂課"></div>
+<div id="stages" aria-hidden="true"><span style="--c:#6a48ee">認識自己：覺察與判讀</span><span style="--c:#d81b72">表達自己：創作與協作</span><span style="--c:#077f9f">尊重彼此</span><span style="--c:#8a2fa8">照顧自己：共學與應用</span></div>
+<div id="panel" role="tabpanel" tabindex="-1"></div>
+</div></section>
+
+<section id="proof" class="band"><div class="wrap">
+<h2>學會尊重他人，也還在學習欣賞自己</h2>
+<p class="lead">87.2%的學生勾選「不以外貌評價」；在角色表達理念中，勾選「欣賞與接納自己」的有43.1%。兩題問法不同，不宜直接比較，但提醒我：接納自己需要更長時間的陪伴。</p>
+<p class="lead">兩份課後問卷都是學生自陳，需要搭配作品、留言與課堂觀察一起判讀。</p>
+<div class="two">
+<div><h3>第五堂反思問卷，四個班109份</h3><div class="pick" id="topics" aria-label="問卷題目"></div><ul id="bars" aria-live="polite"></ul>
+<p class="note">四班共120人，回收109份，回收率約91%。本問卷未實施前測，僅呈現學生課後的看法，不能推論為課程造成的改變。百分比以109人為分母，各題只列部分選項；比例合計超過100%的題目為複選。</p>
+<p class="note" style="margin-top:8px">「健康行動意向」為單選題，題目是「我願意優先實踐哪一項健康行動？」18.3%代表學生把正向欣賞身體列為優先行動，不代表只有18.3%的學生能欣賞自己的身體。</p></div>
+<div><h3>第九堂回饋問卷，905班30份</h3>
+<p style="margin-top:12px">24位學生當堂至少成功生成一次圖片，6位尚未成功。</p>
+<div class="dots" id="dots" role="img" aria-label="30位學生：18位生成1次，4位2次，2位3次，6位尚未成功"></div>
+<div class="key"><span style="--c:#b9a5fa">1次，18位</span><span style="--c:#6a48ee">2次，4位</span><span style="--c:#2a2148">3次，2位</span><span style="--c:#d81b72">尚未成功，6位</span></div>
+<div class="stack" id="stack"></div>
+<div class="key" style="margin-top:14px"><span style="--c:#2a2148">非常同意</span><span style="--c:#6a48ee">同意</span><span style="--c:#ddd3ec">普通</span><span style="--c:#d81b72">非常不同意</span><span style="--c:#a59bb8">未體驗</span></div>
+</div></div>
+</div></section>
+
+<section id="quiz" class="band"><div class="wrap">
+<div><h2>這一題答對率低，<br>有班級沒人答對。<br>換你試試？</h2>
+<p class="lead">第八堂HiTeach油脂挑戰賽第6題，學生的作答時間是15秒。按下開始，體驗同樣的時間壓力。</p></div>
+<div id="q"></div>
+</div></section>
+
+<section id="fixes" class="band"><div class="wrap">
+<h2>教完之後，老師改了什麼</h2>
+<p class="lead">教學省思裡最值得同行參考的五個調整，包含尚未實施的部分。</p>
+<ul class="fix">
+<li><h3>不公開，也該同分</h3><p><b>實施當時</b>公開展示加10分，不公開而寫心得加2分。8分差距可能讓學生為成績勉強同意。</p><p><b>課後修正</b>公開展示與創作心得擇一，同樣加10分，不重複計分。</p></li>
+<li><h3>操作卡關，分段帶</h3><p><b>實施初期</b>一堂課約一半學生成功提交，卡在登入、生成、下載與上傳等不同環節。</p><p><b>後續班級</b>分階段說明任務，加入限時加分與同儕協助，未成功提交者降至個位數。改善原因不全歸於加分。</p></li>
+<li><h3>題目本身也要檢查</h3><p><b>原題</b>「最容易」沒有說明份量，選項把食物和油品混在一起，比較基準不一致。</p><p><b>擬修改</b>四個選項都改為植物油、限定相同份量，並請學生寫下選擇理由。</p></li>
+<li><h3>教育帳號不等於家長同意</h3><p><b>本次不足</b>以教育信箱登入ChatGPT與Grok，未另外取得家長同意。</p><p><b>後續精進，尚未實施</b>課前確認年齡規定並取得書面同意；未取得者改做紙本分鏡或提示詞設計，評分標準相同。</p></li>
+<li><h3>遊戲排名，不等於學習評價</h3><p><b>實施當時</b>以限時作答、排名與獎勵提高參與。排名只看答題，不涉及身材或測量數據。</p><p><b>後續精進，尚未實施</b>依題目難度調整作答秒數，保留共同錯題的討論時間；獎勵除了前三名，也肯定進步、認真訂正與團隊合作。</p></li>
+</ul>
+</div></section>
+
+<section id="gallery" class="band"><div class="wrap">
+<h2>課堂照片與簡報</h2>
+<p class="lead">點開任一張可放大，並用左右方向鍵翻看。</p>
+<div class="pick" id="filter" aria-label="圖片類別"></div>
+<div id="grid"></div>
+<button class="btn" id="more"></button>
+</div></section>
+
+<section id="map" class="band"><div class="wrap">
+<h2>每一堂課，都對得到核心素養</h2>
+<p class="lead">色塊代表該堂課有對應，點選可直接前往那堂課。</p>
+<table><thead><tr id="mh"></tr></thead><tbody id="mb"></tbody></table>
+<div class="issues">
+<div><h3>人權</h3><p>尊重身體界線、隱私及作品分享選擇</p></div><div><h3>品德</h3><p>同理、誠實標示AI協作、依據內容互評</p></div><div><h3>生命</h3><p>外貌與數字不決定個人價值</p></div>
+<div><h3>科技</h3><p>操作數位創作流程，辨識問題並修正</p></div><div><h3>資訊</h3><p>圖片去識別化、帳號與檔案管理、友善留言</p></div><div><h3>閱讀素養</h3><p>影片摘錄、心智圖整合與依據辨識</p></div>
+</div>
+</div></section>
+
+<section id="links" class="band"><div class="wrap">
+<h2>帶回去用的教學資源</h2>
+<div class="res">
+<div><h3>各堂簡報（Canva）</h3><ul id="canva"></ul></div>
+<div><h3>作品牆（Padlet）</h3><ul>
+<li><a href="https://padlet.com/shelbylin/90x-ai-s024rovk2h3ks5g7lpb2">第五堂：Padlet範例</a></li></ul></div>
+<div><h3>第六堂指定影片（YouTube）</h3><ul>
+<li><a href="https://www.youtube.com/watch?v=xyQY8a-ng6g">食物如何影響大腦（TED-Ed）</a></li>
+<li><a href="https://www.youtube.com/watch?v=ifYaFk8Xv1E">你的基礎代謝可能算錯了（越診所，陳君琳醫師）</a></li>
+<li><a href="https://www.youtube.com/watch?v=EixIyh1gshM">是什麼造成高膽固醇（TED-Ed）</a></li>
+<li><a href="https://www.youtube.com/watch?v=eEWa7cpiyD8">真的需要每天走一萬步嗎（TED-Ed）</a></li></ul></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><b>欣賞自己，尊重他人；AI幫忙，我來判斷。</b></p><p>教案設計：新北市立忠孝國中林佳樺老師。教材改編自翰林版國中健康教育「身體意象」單元。</p><p>學生照片皆已遮蔽臉部，作品與紀錄已去除姓名。</p></div></footer>
+
+<dialog id="box" aria-label="圖片放大檢視"><img alt=""><div><p></p><button id="pv" aria-label="上一張">上一張</button><button id="nx" aria-label="下一張">下一張</button><button id="cl">關閉</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const src=n=>`img/p${String(n).padStart(2,'0')}.jpg`;
+const S=['#6a48ee','#d81b72','#077f9f','#8a2fa8'];
+
+// 圖片：編號、類別（課堂／簡報／作品／數位）、說明
+const P={};
+`1|簡|第一堂封面「身體意象」
+2|數|HiTeach參與加分紀錄
+3|簡|「我的體型觀」自我圈選與同儕觀察
+5|簡|「體型意識」現在、想要與有助健康的體型
+6|簡|媒體案例「芭比大變身」
+7|課|學生參與廣告案例活動
+8|課|學生於媒體案例投影前合影
+9|簡|第二堂封面「從一把測量身體的軟尺出發」
+10|簡|「我的身體設計圖」學習單
+11|簡|「環肥燕瘦」審美觀並無絕對標準
+12|簡|「美麗與哀愁」時代潮流的影響
+13|簡|青少年BMI建議值（男生）
+14|簡|青少年BMI建議值（女生）
+15|簡|腰臀比計算方式與參考值
+16|課|分組進行身體圍度量測實作
+17|簡|蘋果型與梨子型脂肪分布
+18|簡|透過腰臀比了解體脂肪分布
+19|作|羅浮宮系列與埃及系列角色作品
+20|簡|第三堂封面「我的身體設計圖」
+21|課|觀看投影的角色作品與黑板輪廓示範
+22|課|欣賞不同風格的角色設計
+23|課|觀察投影作品與黑板上的作品示例
+24|簡|學習單使用說明
+25|簡|「跟著步驟畫輪廓」五步驟
+26|簡|「讓AI看懂你的設計」三項提醒
+27|簡|「替角色寫下設計理念」句型引導
+28|課|參考黑板作品進行設計與著色
+29|課|學生於投影作品前參與活動
+30|簡|第四堂封面「讓我的角色動起來」
+31|課|說明公用平板操作規範與任務
+32|簡|「今天的任務與加分機會」
+34|課|完成任務後操作HiTeach加分板
+35|課|投影說明AI影片生成步驟
+36|課|教師引導學生完成創作與提交
+37|數|Classroom作業頁面與完整提示詞
+38|數|Classroom作業提交紀錄
+39|數|「我的角色登場」Padlet作品牆（截圖為早期規劃版本，當時列為第四堂；課程調整後為第五堂）
+40|簡|實施當時的獎勵公告，課後已修正為同等10分
+41|課|教師使用HiTeach加分板記錄參與
+42|簡|「作品展示意願」調查
+43|課|全班進行展示意願調查
+44|課|說明反思表單的填寫方式
+45|簡|「AI創作倫理」討論題
+46|課|引導學生完成反思與作品確認
+47|作|Padlet作品與創作說明範例
+49|作|手繪角色與同儕友善留言
+50|作|手繪角色與同儕具體回饋
+51|簡|「AI創作倫理」討論參考
+52|數|四個班109份反思問卷整理
+53|作|觀看影片後的重點摘錄學習單
+54|數|HiTeach分組與小組計分
+55|課|以平板觀看影片並摘錄重點
+56|課|組員使用平板討論與分工
+57|課|各組進行HiTeach心智圖協作
+58|作|小組共編心智圖（一）
+59|作|小組共編心智圖（二）
+61|簡|第七堂封面「健康主張交流會」
+62|課|小組於臺前以心智圖報告
+63|課|對照平板上的心智圖聆聽報告
+64|數|HiTeach星光大道評分畫面
+65|數|星光大道全班評分頁面
+66|數|學生端評分與文字回饋
+67|作|整理各組重點的學習單
+69|簡|第八堂封面「健康體位挑戰賽」
+70|簡|四組挑戰賽題組
+71|數|HiTeach挑戰賽倒數作答
+73|數|HiTeach挑戰賽排行榜
+74|課|以平板參與HiTeach小桌遊
+75|課|進行「打地鼠」小桌遊
+76|課|在大螢幕前進行健康知識對戰
+77|簡|油脂挑戰賽第6題
+78|課|「課堂小桌遊王」頒獎合影
+79|數|雙精靈協作學習流程圖
+80|數|圖解思辨精靈的輸入引導
+81|數|905班圖解思辨精靈進度29/31
+82|課|示範與圖解思辨精靈對話
+83|數|HiTeach推播的20種美感風格咒語
+84|數|e度繪圖精靈操作畫面
+85|課|說明風格咒語與加分挑戰
+86|數|第九堂學習回饋問卷
+87|作|905班健康資訊圖作品牆
+88|課|依投影說明使用平板操作
+89|數|905班回饋：成功生成圖片次數
+90|數|905班回饋：學習收穫
+91|簡|九堂課模組架構海報`.split('\n').forEach(l=>{const[n,k,t]=l.split('|');P[n]={k,t}});
+
+const L=[
+{v:'想',g:0,t:'揮別體態焦慮，找回身體意象主導權',q:'你眼中的我，和我想的一樣嗎？',o:'覺察自我與同儕觀察的主觀性，理解外貌印象與健康評估的差別。',tools:['HiTeach','觀察學習單','ChatGPT輔助備課'],c:1,link:'https://canva.link/9akmrh2otftcbdf',im:[8,3,5,6,7,2],
+s:[['生活中的體型觀',5,'從「想吃雞排卻怕胖」的對話出發，整理自己、家人、同儕與媒體如何影響我們看身體。'],['自己眼中的我',7,'以藍筆圈選最接近目前身型的圖像，再想想期待的體型是否相同。圈選是主觀印象，不能判定健康。'],['同學眼中的我',12,'自願者邀請四位信任的同學觀察並記錄。可以拒絕、可以不公開，也可以改用虛構人物圖卡。'],['比較結果',8,'對照一致與不同之處，追問：「同學的看法就一定正確嗎？」'],['誰影響了我',8,'檢視芭比、模特兒與瘦身廣告，質疑「瘦＝美＝健康＝幸福」的連結。'],['總結',5,'分享一項發現。外表與數字都不能決定一個人的價值。']],
+r:['活動價值在理解觀點，不在製造落差','並非人人都有明顯差異。即使完全一致，也可以追問：一致是否代表客觀正確？還可能受到哪些共同訊息影響？']},
+{v:'量',g:0,t:'從一把測量身體的軟尺出發',q:'動手量一量，認識身體的健康密碼',o:'測量並記錄身體圍度，計算BMI與腰臀比，說出指標的用途與限制。',tools:['HiTeach','軟尺','測量示範影片','計算機'],c:9,link:'https://canva.link/pyzvvsc92wh7fl3',im:[16,11,13,14,15,17],
+s:[['環肥燕瘦',5,'比較楊貴妃與趙飛燕，討論不同時代的審美，區分外貌喜好與健康判斷。'],['計算BMI',8,'體重（公斤）除以身高（公尺）的平方，再依年齡與性別對照適齡標準。'],['測量示範',7,'示範頸、胸、腰、臀圍的位置，辨識「吋」刻度，軟尺水平、貼合不勒緊。'],['分組互量',12,'同性別2至3人一組，先徵求同意。可自行測量、請同學讀刻度，或回家由家人協助。'],['腰臀比',8,'腰圍除以臀圍，兩者單位相同。數字不能直接判定健康，也不能預測個人壽命。'],['檢核與預告',5,'核對數值與單位，標記待補項目。下週要把數字除以10，變成角色設計。']],
+r:['身體自主權，要落實在操作選擇裡','學生可選信任的同學協助、自行測量或回家完成。在互助中學會先徵求同意，也尊重他人拒絕與改變方式的權利。']},
+{v:'畫',g:1,t:'我的身體設計圖創作',q:'從身體數據出發，畫出獨一無二的角色',o:'運用測量紀錄完成輪廓，發展個人造型，並用文字說明創作理念。',tools:['紙筆與彩色鉛筆','AI動畫範例','黑板示範','HiTeach'],c:20,link:'https://canva.link/jwulkmcqi34hfkd',im:[21,25,26,19,27,28],
+s:[['原圖與動畫',5,'先看手繪原圖與對應的AI影片：哪些特色保留下來？哪些地方不同？'],['畫出輪廓',15,'畫中心線，標出頸、胸、腰、臀，圍度除以10再除以2，連成曲線。這是創意繪圖簡化法，並非精確還原比例。'],['八項造型',15,'臉型、髮部、上衣、下身、鞋子、配件、色彩、風格，由學生自己決定。輪廓清楚、色彩飽滿，AI更容易辨識。'],['寫下理念',5,'完成「我想設計的主題」與「我的設計想法」，說明為什麼這樣選。'],['檢核',5,'修整未完成處。畫不完的同學有三天時間，再繳交給小老師。']],
+r:['同一個模板，畫出不同的自己','相同的中性模板，透過髮型、服裝、配件與色彩呈現不同風格。欣賞特色，不以胖瘦、美醜或繪畫技巧作為唯一標準。']},
+{v:'動',g:1,t:'讓我的角色動起來',q:'將手繪角色轉化為AI動畫，練習檢查與修正',o:'完成AI影片生成、檢查、下載與提交，並保護公用平板上的帳號與資料。',tools:['ChatGPT','Grok Imagine','Google Classroom','HiTeach','Padlet'],c:30,link:'https://canva.link/52yhz1htoxjmhf9',im:[35,31,32,34,37,36],
+s:[['操作規範',5,'開啟Chrome無痕模式，並說明：無痕模式不會自動刪除下載的檔案。'],['加入課程',5,'以課程代碼加入Classroom、找到作業，5分鐘內完成者加5分。'],['生成AI影片',20,'裁切個資，用ChatGPT整理提示詞，確認圖片、動作、步驟三項後，再到Grok生成。每人只有一次免費機會。'],['提交與互助',10,'下載、確認可播放、繳交。協助同學以說明與示範為主，不代替他人輸入密碼。'],['設備清理',5,'確認已繳交，登出帳號、刪除檔案、關閉無痕視窗後歸還平板。']],
+r:['只有一次機會，學生反而先想清楚','角色由學生親手繪製，動作與台詞由學生決定。生成結果若有落差，學生要能指出差異，並說明想怎麼修正。']},
+{v:'賞',g:2,t:'AI角色影展與友善回饋',q:'尊重展示意願，欣賞角色並給予友善回饋',o:'自主決定作品分享範圍，寫出具體友善的回饋，辨識AI生成的限制。',tools:['Padlet','HiTeach','AI Sokrates','Google表單'],c:39,im:[49,42,45,50,43,51],
+s:[['任務說明',5,'公開展示或撰寫創作心得，兩種方式擇一，同樣加10分（課後修正的規則）。'],['意願確認',5,'班級播放與Padlet分享分開調查。不願公開者不需要說明原因。'],['反思與篩選',12,'學生填寫反思表單；教師關閉公開畫面，私下確認並整理作品權限。'],['作品說明',5,'寫下設計特色、動作順序、想傳達的意思與製作方式。'],['影展與留言',15,'掃描QR Code欣賞同意展示的作品，以「我注意到……，或許可以……」給具體回饋。'],['統整',3,'沒有署名就可以隨意留言嗎？AI的結果都該照單全收嗎？']],
+r:['讓不公開，也是一個被尊重的選擇','每班約7至10位願意公開展示。公開意願不等於學習投入，作品評量也不因公開與否而改變。']},
+{v:'理',g:3,t:'健康知識拼起來',q:'看影片、記重點，和組員共編心智圖',o:'摘錄健康影片重點，分工整理心智圖，並連結生活經驗。',tools:['HiTeach分組協作','影片QR Code學習單','平板'],c:57,link:'https://canva.link/ye3lwwoz5mo6nha',im:[58,59,55,53,56,54],
+s:[['分組',5,'分成四大組，推選小組長，確認各組的指定影片。'],['影片自學',10,'掃描QR Code觀看影片，以關鍵字或圖示記錄，標記不懂的地方。'],['討論分工',10,'輪流分享筆記，決定中心主題與分支，每個人都有負責的子項目。'],['共編心智圖',15,'在HiTeach協作頁面輸入分支，補上一項生活實例或健康行動。課後仍可在雲端繼續完成。'],['檢核',5,'提交成果，安排下週的報告分工。']],
+r:['照片要能替知識說話','圖文豐富不等於已經理解。後續請各組為每張照片補一句話，說出它和關鍵字的關係；說不出來，就討論要更換還是刪除。']},
+{v:'說',g:3,t:'健康主張交流會',q:'小組報告、同儕提問與星光大道互評',o:'以心智圖和資料表達健康主張，並透過提問與友善回饋交流。',tools:['HiTeach星光大道','心智圖推播','Google Classroom'],c:61,link:'https://canva.link/rnkfj9mizzodjfj',im:[62,63,64,65,67,66],
+s:[['修整心智圖',8,'5分鐘修正與分工，3分鐘說明報告順序和聆聽任務。'],['小組報告',12,'四組各2至3分鐘。心智圖同步推播到每位學生的平板，報告時不開放留言。'],['星光大道互評',15,'先看留言規範，再依結構、內容、表達、合作給1至10分，並寫下具體回饋。'],['迷思統整',10,'釐清常見迷思。課後從其他組的資料中，用自己的話整理五個重點。']],
+r:['學生不是在念圖，是在說自己懂的事','他們眼神看著全班，沒有照著心智圖逐字念。從共編到報告，心智圖從「作品」變成了表達的支架。']},
+{v:'闖',g:3,t:'健康體位挑戰賽',q:'四大組闖關、HiTeach小桌遊與頒獎',o:'運用健康知識完成挑戰，依作答回饋修正迷思，說明判斷依據。',tools:['HiTeach挑戰賽','HiTeach小桌遊','平板'],c:69,link:'https://canva.link/q6tevhbhoyzotf6',im:[75,70,71,76,78,73],
+s:[['登入與規則',5,'確認連線，說明先團體挑戰、再個人小桌遊。'],['四大組闖關',15,'食物與大腦、代謝、步行、油脂，各10題，每題15秒，以大組計分。'],['小桌遊四關',20,'打地鼠、摘星星、火箭升空，挑戰體位判斷、飲食選擇、運動迷思與生活習慣。'],['頒獎統整',5,'前三名領獎，全班從一項可執行的健康小改變開始。']],
+r:['排名告訴我誰答得快，錯題告訴我下一步該教什麼','油脂挑戰賽第6題答對率偏低，有班級沒有人答對，其他班也都未過半。當困難不只出現在一個班，教學或題目就需要重新檢視。']},
+{v:'創',g:3,t:'AI健康美學設計師',q:'先理解、再設計、後生成',o:'整理五項健康知識與健康主張，與雙精靈協作完成資訊圖，並查核、比較與發表。',tools:['因材網圖解思辨精靈','e度繪圖精靈','HiTeach推播','Padlet'],c:87,link:'https://canva.link/scau2ymlb2psula',im:[85,83,79,82,84,80],
+s:[['任務說明',3,'相同的健康知識，換一種設計，會影響理解嗎？'],['知識整理',10,'與圖解思辨精靈對話，輸入主題、五項重點與健康主張，不確定就回到原始教材。'],['風格推播',6,'HiTeach推播20種風格咒語，可選用、混搭或自創，再整合成完整提示詞。'],['第一次生圖',8,'到e度繪圖精靈完成第一張資訊圖，這是每個人的基本任務。'],['風格挑戰',7,'保留知識、只換風格。每張加5分，額外最多加10分，不強制參加。'],['查核與發表',11,'核對重點、數字、單位與錯字，選出最佳作品上傳Padlet，說明選擇理由。']],
+r:['漂亮不等於正確','學生對照原始資料，查核專業名詞、數字、因果與適用條件。選哪一張、為什麼選，仍由學生決定。']}];
+
+$('#verbs').innerHTML=L.map((l,i)=>`<a href="#lesson-${i+1}" aria-label="第${i+1}堂 ${l.v}一${l.v}：${l.t}">${l.v}<small>第${i+1}堂</small></a>`).join('');
+
+// 手繪／動畫對照
+const cmp=$('#cmp'),wipe=$('#wipe'),setX=v=>cmp.style.setProperty('--x',v+'%');
+let touched=false;
+wipe.addEventListener('input',()=>{touched=true;setX(wipe.value)});
+if(still){const v=$('#cmp video');v.autoplay=false;v.pause()}
+else{const t0=performance.now();const sweep=t=>{if(touched)return;const k=Math.min((t-t0)/2200,1),v=50+Math.sin(k*Math.PI*2)*34*(1-k*.3);wipe.value=v;setX(v);if(k<1)requestAnimationFrame(sweep)};requestAnimationFrame(sweep)}
+
+// 科技展影片
+const vid=$('#vid'),C=[[0,'開場'],[5,'課程地圖'],[15,'手繪變動畫'],[25.6,'學生作品系列'],[53,'測量變成繪圖參考'],[71,'畫輪廓、選造型'],[84.5,'提示詞與生成'],[111.4,'角色動起來']];
+const mm=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`;
+// 主機若不支援分段讀取就無法跳轉，改為整支載入後再跳
+let blob;
+const canSeek=t=>{const s=vid.seekable;return s.length&&s.end(s.length-1)>=t};
+const playAt=async t=>{
+if(vid.readyState<1)await new Promise(r=>{vid.addEventListener('loadedmetadata',r,{once:true});vid.load()});
+if(t&&!canSeek(t)&&!blob){try{blob=URL.createObjectURL(await (await fetch('expo.mp4')).blob());vid.src=blob;await new Promise(r=>vid.addEventListener('loadedmetadata',r,{once:true}))}catch{}}
+if(t!=null)vid.currentTime=t;vid.play().catch(()=>{})};
+$('#chap').innerHTML=C.map(([t,n],i)=>`<li><button data-t="${t}"><img src="img/c${i+1}.jpg" alt="" loading="lazy"><time>${mm(t)}</time>${n}</button></li>`).join('');
+$$('#chap button').forEach(b=>b.onclick=()=>playAt(+b.dataset.t));
+$('#play').onclick=()=>playAt();$('#play2').onclick=()=>playAt();
+const mark=()=>{const i=C.findLastIndex(c=>c[0]<=vid.currentTime+.05);$$('#chap button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
+vid.addEventListener('timeupdate',mark);vid.addEventListener('seeked',mark);
+
+// 燈箱
+const box=$('#box');let set=[],at=0;
+const paint=()=>{const n=set[at];box.querySelector('img').src=src(n);box.querySelector('img').alt=P[n].t;box.querySelector('p').textContent=`${P[n].t}（${at+1}／${set.length}）`};
+const open=(list,n)=>{set=list;at=list.indexOf(n);paint();box.showModal()};
+const turn=d=>{at=(at+d+set.length)%set.length;paint()};
+$('#pv').onclick=()=>turn(-1);$('#nx').onclick=()=>turn(1);$('#cl').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box)box.close()};
+box.onkeydown=e=>{if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)};
+
+// 九堂課
+let cur=0;
+$('#tabs').innerHTML=L.map((l,i)=>`<button role="tab" id="t${i}" aria-controls="panel" style="--c:${S[l.g]}" aria-label="第${i+1}堂 ${l.v}一${l.v}">${l.v}<small>第${i+1}堂</small></button>`).join('');
+const tall=new Set([10,53,55,56,66,67,79,80,49,50,91,52,51]);
+const lesson=i=>{cur=i;const l=L[i],all=[l.c,...l.im];
+$$('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+const p=$('#panel');p.style.setProperty('--c',S[l.g]);p.setAttribute('aria-labelledby','t'+i);
+p.innerHTML=`<div class="top"><button class="cover" data-n="${l.c}" aria-label="放大：${P[l.c].t}"><img src="${src(l.c)}" alt="${P[l.c].t}"></button>
+<div class="txt"><p class="k">第${i+1}堂 ${l.v}一${l.v}</p><h3>${l.t}</h3><p><b>${l.q}</b></p><p>${l.o}</p><ul class="tools" aria-label="使用工具">${l.tools.map(t=>`<li>${t}</li>`).join('')}</ul>${l.link?`<p><a class="btn" href="${l.link}">開啟Canva簡報</a></p>`:'<p><a class="btn" href="https://padlet.com/shelbylin/90x-ai-s024rovk2h3ks5g7lpb2">開啟Padlet範例</a></p>'}</div></div>
+<div class="flow"><h3>45分鐘怎麼走</h3><div class="bar">${l.s.map((s,j)=>`<button style="--m:${s[1]}" data-s="${j}" aria-label="${s[0]}，${s[1]}分鐘">${s[1]}<small>分鐘</small></button>`).join('')}</div><div id="step" aria-live="polite"></div></div>
+<div class="shots">${l.im.map(n=>`<button class="shot ${tall.has(n)?'fit':''}" data-n="${n}"><img src="${src(n)}" alt="" loading="lazy">${P[n].t}</button>`).join('')}</div>
+<div class="think"><h3>${l.r[0]}</h3><p>${l.r[1]}</p></div>`;
+const step=j=>{$$('.bar button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));const s=l.s[j];$('#step').innerHTML=`<b>${s[0]}，${s[1]}分鐘</b>${s[2]}`};
+$$('.bar button').forEach(b=>b.onclick=()=>step(+b.dataset.s));
+step(l.s.reduce((m,s,j)=>s[1]>l.s[m][1]?j:m,0));
+$$('#panel [data-n]').forEach(b=>b.onclick=()=>open(all,+b.dataset.n))};
+$$('#tabs button').forEach((b,i)=>{b.onclick=()=>lesson(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+9)%9;lesson(n);$('#t'+n).focus()}}});
+const route=()=>{const m=location.hash.match(/^#lesson-([1-9])$/);if(m){lesson(m[1]-1);$('#tabs').scrollIntoView()}};
+lesson(3);
+
+// 問卷
+const T=[['尊重多元差異',['不以外貌評價',87.2],['欣賞不同身型',85.3],['尊重不公開選擇',77.1]],['同儕作品欣賞',['服裝與配色',88.1],['造型與配件',76.1],['作品傳達意義',47.7]],['AI協作工作',['整理提示詞',78],['動畫生成',75.2],['動作與分鏡',74.3]],['自主決策',['外觀設計',72.5],['身型與造型',67.9],['原圖檢查',53.2]],['角色表達理念',['創意與特色',67],['勇敢表達自己',44],['欣賞與接納自己',43.1]],['AI檢查細節',['五官與髮型',38.5],['角色動作',26.6],['身體比例或手指',22.9]],['健康行動意向（單選）',['足夠睡眠',26.6],['規律運動',22.9],['正向欣賞身體',18.3]]];
+$('#topics').innerHTML=T.map((t,i)=>`<button data-i="${i}">${t[0]}</button>`).join('');
+const topic=i=>{$$('#topics button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#bars').innerHTML=T[i].slice(1).map(([n,v])=>`<li><div><span>${n}</span><b>${v.toFixed(1)}%</b></div><i style="--w:${v}%"></i></li>`).join('')};
+$$('#topics button').forEach((b,i)=>b.onclick=()=>topic(i));topic(0);
+$('#dots').innerHTML=[[18,'#b9a5fa'],[4,'#6a48ee'],[2,'#2a2148'],[6,'#d81b72']].map(([n,c])=>`<i style="--c:${c}"></i>`.repeat(n)).join('');
+const K=[['#2a2148'],['#6a48ee'],['#ddd3ec','#2a2148'],['#d81b72'],['#a59bb8','#2a2148']];
+$('#stack').innerHTML=[['將健康知識轉化為圖像，能幫助我理解與記憶',13,8,5,3,1],['我能運用AI精靈整理健康知識及設計繪圖提示詞',11,10,4,4,1],['我更了解自己選擇的健康主題',11,9,5,4,1]].map(([t,...n])=>`<p>${t}</p><div>${n.map((v,i)=>`<i style="--n:${v};--c:${K[i][0]};--t:${K[i][1]||'#fff'}">${v}</i>`).join('')}</div>`).join('');
+
+// 15秒挑戰
+const Q=[{t:'以下哪一項食物中的脂肪「最容易」讓肝臟產生更多LDL？',a:['魚類','堅果','椰子油','種子油']},{t:'在相同份量下，下列哪一種油的飽和脂肪含量最高，長期攝取過多時，較可能使血液中的LDL膽固醇上升？',a:['橄欖油','葵花籽油','椰子油','芥花油']}];
+let timer;
+const intro=()=>{$('#q').innerHTML='<h3>油脂挑戰賽第6題</h3><p style="margin-top:10px">四選一，限時15秒。題目會在開始後出現。</p><button class="go" id="start">開始作答</button>';$('#start').onclick=()=>ask(0)};
+const ask=k=>{const q=Q[k];$('#q').innerHTML=`<h3>${q.t}</h3><div id="clock"><i></i></div><ol>${q.a.map((a,i)=>`<li><button data-i="${i}">${i+1}. ${a}</button></li>`).join('')}</ol><div id="ans" aria-live="polite"></div>`;
+const t0=Date.now();clearInterval(timer);timer=setInterval(()=>{const r=15-(Date.now()-t0)/1000;$('#clock i').style.width=Math.max(r,0)/15*100+'%';if(r<=0)done(-1)},100);
+const done=i=>{clearInterval(timer);$$('#q ol button').forEach((b,j)=>{b.disabled=true;if(j===2)b.className='ok';else if(j===i)b.className='no'});
+const head=i<0?'時間到。預設答案是椰子油。':i===2?'答對了，是椰子油。':'預設答案是椰子油。';
+$('#ans').innerHTML=k?`<p><b>${head}</b>四個選項都是植物油、份量相同，學生可以從營養標示找到判斷依據。這是老師擬定的修改版，尚未實施。</p><button class="btn" id="again">重新挑戰</button>`:`<p><b>${head}</b></p><div class="zero"><b>0%</b><p>有班級沒有人答對，其他班級的答對率也都未過半。</p></div><p>老師回頭檢查，發現題目的份量與比較基準不清楚，於是重新擬題。</p><button class="btn" id="again">試試修改後的題目</button>`;
+$('#again').onclick=()=>k?intro():ask(1)};
+$$('#q ol button').forEach((b,i)=>b.onclick=()=>done(i))};
+intro();
+
+// 圖庫
+const F=[['精選',[78,30,57,83,47,85,20,45,75,49,87,26,8]],['課堂照片','課'],['教學簡報','簡'],['學生作品','作'],['數位歷程','數'],['全部','*']].map(([n,k])=>[n,Array.isArray(k)?k:Object.keys(P).map(Number).filter(i=>k==='*'||P[i].k===k)]);
+$('#filter').innerHTML=F.map(([n,l])=>`<button>${n} ${l.length}</button>`).join('');
+let fi=0,full=false;
+const grid=()=>{const list=F[fi][1],show=full?list:list.slice(0,13);$$('#filter button').forEach((b,i)=>b.setAttribute('aria-pressed',i===fi));
+$('#grid').innerHTML=show.map((n,i)=>`<button data-n="${n}" class="${i?'':'big'}"><img src="${src(n)}" alt="${P[n].t}" loading="lazy"><span>${P[n].t}</span></button>`).join('');
+$$('#grid button').forEach(b=>b.onclick=()=>open(list,+b.dataset.n));
+$('#more').hidden=full||list.length<=13;$('#more').style.display=$('#more').hidden?'none':'';$('#more').textContent=`顯示全部${list.length}張`};
+$$('#filter button').forEach((b,i)=>b.onclick=()=>{fi=i;full=false;grid()});$('#more').onclick=()=>{full=true;grid()};grid();
+
+// 素養對應
+const M=[['A1','認識身體、探索自我價值','1234589'],['A2','分析外貌訊息、數據及健康問題','126789'],['B1','以圖像、文字與口語表達理念','345679'],['B2','善用科技與媒體，實踐資訊倫理','1456789'],['B3','理解多元身體美感，創作與欣賞','13459'],['C2','尊重意願、分工協作與友善互評','245679']];
+$('#mh').innerHTML='<th scope="col">核心素養</th>'+L.map((l,i)=>`<th scope="col" aria-label="第${i+1}堂">${l.v}</th>`).join('');
+$('#mb').innerHTML=M.map(([c,t,s])=>`<tr><th scope="row"><b>${c}</b> ${t}</th>${L.map((l,i)=>`<td>${s.includes(i+1)?`<a href="#lesson-${i+1}" style="--c:${S[l.g]}" aria-label="${c}對應第${i+1}堂"></a>`:''}</td>`).join('')}</tr>`).join('');
+
+$('#canva').innerHTML=L.map((l,i)=>l.link?`<li><a href="${l.link}">第${i+1}堂 ${l.v}一${l.v}：${l.t}</a></li>`:'').join('')+'<li><a href="https://canva.link/14q86rzuq1b6484">HiTeach在健康體位教學的實務應用</a></li>';
+
+// 導覽標示與連結
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#lesson-"]');if(a&&a.hash===location.hash){e.preventDefault();route()}});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+$$('header[id],section[id]').forEach(s=>spy.observe(s));
+if(location.hash.startsWith('#lesson-'))route();
+}
+</script>
+</body>
+</html>
