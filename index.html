@@ -142,6 +142,16 @@ h1 span{display:block;white-space:nowrap}
 .think{padding:clamp(20px,3vw,32px);background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px 40px}
 .think p{color:#e2d8fb}
 
+.games{padding:clamp(20px,3vw,32px);border-top:4px solid var(--ink)}
+.games ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;margin-top:18px}
+.games li{display:flex;flex-direction:column}
+.games li>button img{width:100%;aspect-ratio:3/2;object-fit:cover;border:3px solid var(--ink)}
+.games li>button:hover img{outline:4px solid var(--sun);outline-offset:-4px}
+.games h4{margin-top:12px;font-size:20px}
+.games h4 small{display:block;font-size:15px;color:var(--c)}
+.games li p{flex:1;margin:4px 0 12px;font-size:15px;line-height:1.55;color:var(--soft)}
+.games .note{margin-top:20px}
+
 /* 證據 */
 #proof .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:44px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
@@ -241,7 +251,7 @@ dialog button:hover{background:var(--sun)}
 #panel .cover{border-right:0;border-bottom:4px solid var(--ink)}#panel .cover img{min-height:0;aspect-ratio:16/9}
 #chap{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:170px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}#chap li{scroll-snap-align:start}
 #grid{grid-template-columns:repeat(2,1fr)}.issues{grid-template-columns:repeat(2,1fr)}
-.fix li{grid-template-columns:minmax(0,1fr)}
+.fix li{grid-template-columns:minmax(0,1fr)}.games ol{grid-template-columns:repeat(2,minmax(0,1fr))}
 #plan{grid-template-columns:repeat(2,minmax(0,1fr))}#plan li:last-child{grid-column:1/-1}
 }
 @media(max-width:600px){
@@ -372,7 +382,7 @@ body{font-size:16px}
 <li><h3>操作卡關，分段帶<span class="tag yes">已實施</span></h3><p><b>實施初期</b>一堂課約一半學生成功提交，卡在登入、生成、下載與上傳等不同環節。</p><p><b>後續班級</b>分階段說明任務，加入限時加分與同儕協助，未成功提交者降至個位數。改善原因不全歸於加分。</p></li>
 <li><h3>題目本身也要檢查<span class="tag mid">新題已擬定，尚未實施</span></h3><p><b>原題</b>「最容易」沒有說明份量，選項把食物和油品混在一起，比較基準不一致。</p><p><b>擬修改</b>四個選項都改為植物油、限定相同份量，並請學生寫下選擇理由。</p></li>
 <li><h3>教育帳號不等於家長同意<span class="tag no">規劃中</span></h3><p><b>本次不足</b>以教育信箱登入ChatGPT與Grok，未另外取得家長同意。</p><p><b>後續精進</b>課前確認年齡規定並取得書面同意；未取得者改做紙本分鏡或提示詞設計，評分標準相同。</p></li>
-<li><h3>遊戲排名，不等於學習評價<span class="tag no">規劃中</span></h3><p><b>實施當時</b>以限時作答、排名與獎勵提高參與。排名只看答題，不涉及身材或測量數據。</p><p><b>後續精進</b>依題目難度調整作答秒數，保留共同錯題的討論時間；獎勵除了前三名，也肯定進步、認真訂正與團隊合作。</p></li>
+<li><h3>遊戲排名，不等於學習評價<span class="tag no">規劃中</span></h3><p><b>實施當時</b>以限時作答、排名與獎勵提高參與。排名依答題速度與正確率計算，不涉及身材或測量數據。</p><p><b>後續精進</b>依題目難度調整作答秒數，保留共同錯題的討論時間；獎勵除了前三名，也肯定進步、認真訂正與團隊合作。</p></li>
 </ul>
 </div></section>
 
@@ -506,7 +516,14 @@ const P={};
 88|課|依投影說明使用平板操作
 89|數|905班回饋：成功生成圖片次數
 90|數|905班回饋：學習收穫
-91|簡|九堂課模組架構海報`.split('\n').forEach(l=>{const[n,k,t]=l.split('|');P[n]={k,t}});
+91|簡|九堂課模組架構海報
+92|數|小桌遊第一關「打地鼠」健康體位判斷
+93|數|小桌遊第二關「撈魚」油脂與膽固醇
+94|數|小桌遊第三關「摘星星」運動迷思
+95|數|小桌遊第四關「火箭升空」大腦與飲食
+96|課|在大屏進行「火箭升空」兩人對戰
+97|課|兩人一組以平板對戰，展示雙方得分
+98|課|完成平板對戰，呈現得分與勝負`.split('\n').forEach(l=>{const[n,k,t]=l.split('|');P[n]={k,t}});
 
 const L=[
 {v:'想',g:0,t:'揮別體態焦慮，找回身體意象主導權',q:'你眼中的我，和我想的一樣嗎？',o:'覺察自我與同儕觀察的主觀性，理解外貌印象與健康評估的差別。',tools:['HiTeach','觀察學習單','ChatGPT輔助備課'],c:1,link:'https://canva.link/9akmrh2otftcbdf',im:[8,3,5,6,7,2],
@@ -530,8 +547,9 @@ r:['照片要能替知識說話','圖文豐富不等於已經理解。後續請�
 {v:'說',g:3,t:'健康主張交流會',q:'小組報告、同儕提問與星光大道互評',o:'以心智圖和資料表達健康主張，並透過提問與友善回饋交流。',tools:['HiTeach星光大道','心智圖推播','Google Classroom'],c:61,link:'https://canva.link/rnkfj9mizzodjfj',im:[62,63,64,65,67,66],
 s:[['修整心智圖',8,'5分鐘修正與分工，3分鐘說明報告順序和聆聽任務。'],['小組報告',12,'四組各2至3分鐘。心智圖同步推播到每位學生的平板，報告時不開放留言。'],['星光大道互評',15,'先看留言規範，再依結構、內容、表達、合作給1至10分，並寫下具體回饋。'],['迷思統整',10,'釐清常見迷思。課後從其他組的資料中，用自己的話整理五個重點。']],
 r:['學生不是在念圖，是在說自己懂的事','他們眼神看著全班，沒有照著心智圖逐字念。從共編到報告，心智圖從「作品」變成了表達的支架。']},
-{v:'闖',g:3,t:'健康體位挑戰賽',q:'四大組闖關、HiTeach小桌遊與頒獎',o:'運用健康知識完成挑戰，依作答回饋修正迷思，說明判斷依據。',tools:['HiTeach挑戰賽','HiTeach小桌遊','平板'],c:69,link:'https://canva.link/q6tevhbhoyzotf6',im:[75,70,71,76,78,73],
-s:[['登入與規則',5,'確認連線，說明先團體挑戰、再個人小桌遊。'],['四大組闖關',15,'食物與大腦、代謝、步行、油脂，各10題，每題15秒，以大組計分。'],['小桌遊四關',20,'打地鼠、摘星星、火箭升空，挑戰體位判斷、飲食選擇、運動迷思與生活習慣。'],['頒獎統整',5,'前三名領獎，全班從一項可執行的健康小改變開始。']],
+{v:'闖',g:3,t:'健康體位挑戰賽',q:'四大組闖關、HiTeach小桌遊與頒獎',o:'運用健康知識完成挑戰，依作答回饋修正迷思，說明判斷依據。',tools:['HiTeach挑戰賽','HiTeach小桌遊','平板'],c:69,link:'https://canva.link/q6tevhbhoyzotf6',im:[75,97,98,96,78,70,71,73],
+g8:[[92,'打地鼠','健康體位判斷','個人賽，每場40秒。','aprk257'],[93,'撈魚','飲食選擇：油脂與膽固醇','兩人對戰，每場40秒，勝出者晉級。','xmv5966'],[94,'摘星星','運動迷思','兩人對戰，每場40秒，選出約3人。','ccg9449'],[95,'火箭升空','生活習慣、大腦與飲食','大屏兩人對戰，每場150秒，排出名次。','metfgh3']],
+s:[['登入與規則',5,'確認連線，說明先團體挑戰、再進行小桌遊四大關。'],['四大組闖關',15,'食物與大腦、代謝、步行、油脂，各10題，每題15秒，以大組計分。'],['小桌遊四大關',20,'逐關晉級：打地鼠個人賽，撈魚與摘星星兩人對戰，約3人登上大屏挑戰火箭升空。未晉級的同學可互相找伴，繼續對戰複習。'],['頒獎統整',5,'依火箭升空的最終名次，前三名領獎；全班從一項可執行的健康小改變開始。']],
 r:['排名告訴我誰答得快，錯題告訴我下一步該教什麼','油脂挑戰賽第6題答對率偏低，有班級沒有人答對，其他班也都未過半。當困難不只出現在一個班，教學或題目就需要重新檢視。']},
 {v:'創',g:3,t:'AI健康美學設計師',q:'先理解、再設計、後生成',o:'整理五項健康知識與健康主張，與雙精靈協作完成資訊圖，並查核、比較與發表。',tools:['因材網圖解思辨精靈','e度繪圖精靈','HiTeach推播','Padlet'],c:87,link:'https://canva.link/scau2ymlb2psula',im:[85,83,79,82,84,80],
 s:[['任務說明',3,'相同的健康知識，換一種設計，會影響理解嗎？'],['知識整理',10,'與圖解思辨精靈對話，輸入主題、五項重點與健康主張，不確定就回到原始教材。'],['風格推播',6,'HiTeach推播20種風格咒語，可選用、混搭或自創，再整合成完整提示詞。'],['第一次生圖',8,'到e度繪圖精靈完成第一張資訊圖，這是每個人的基本任務。'],['風格挑戰',7,'保留知識、只換風格。每張加5分，額外最多加10分，不強制參加。'],['查核與發表',11,'核對重點、數字、單位與錯字，選出最佳作品上傳Padlet，說明選擇理由。']],
@@ -578,13 +596,14 @@ box.onkeydown=e=>{if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1
 // 九堂課
 let cur=0;
 $('#tabs').innerHTML=L.map((l,i)=>`<button role="tab" id="t${i}" aria-controls="panel" style="--c:${S[l.g]}" aria-label="第${i+1}堂 ${l.v}一${l.v}">${l.v}<small>第${i+1}堂</small></button>`).join('');
-const tall=new Set([10,53,55,56,66,67,79,80,49,50,91,52,51]);
-const lesson=i=>{cur=i;const l=L[i],all=[l.c,...l.im];
+const tall=new Set([97,98,10,53,55,56,66,67,79,80,49,50,91,52,51]);
+const lesson=i=>{cur=i;const l=L[i],all=[l.c,...(l.g8||[]).map(g=>g[0]),...l.im];
 $$('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
 const p=$('#panel');p.style.setProperty('--c',S[l.g]);p.setAttribute('aria-labelledby','t'+i);
 p.innerHTML=`<div class="top"><button class="cover" data-n="${l.c}" aria-label="放大：${P[l.c].t}"><img src="${src(l.c)}" alt="${P[l.c].t}"></button>
 <div class="txt"><p class="k">第${i+1}堂 ${l.v}一${l.v}</p><h3>${l.t}</h3><p><b>${l.q}</b></p><p>${l.o}</p><ul class="tools" aria-label="使用工具">${l.tools.map(t=>`<li>${t}</li>`).join('')}</ul>${l.link?`<p><a class="btn" href="${l.link}">開啟Canva簡報</a></p>`:'<p><a class="btn" href="https://padlet.com/shelbylin/90x-ai-s024rovk2h3ks5g7lpb2">開啟Padlet範例</a></p>'}</div></div>
 <div class="flow"><h3>45分鐘怎麼走</h3><div class="bar">${l.s.map((s,j)=>`<button style="--m:${s[1]}" data-s="${j}" aria-label="${s[0]}，${s[1]}分鐘">${s[1]}<small>分鐘</small></button>`).join('')}</div><div id="step" aria-live="polite"></div></div>
+${l.g8?`<div class="games"><h3>小桌遊四大關，逐關晉級</h3><ol>${l.g8.map(([n,t,s,h,u],k)=>`<li><button data-n="${n}" aria-label="放大：${P[n].t}"><img src="${src(n)}" alt="" loading="lazy"></button><h4><small>第${'一二三四'[k]}關</small>${t}</h4><p><b>${s}</b><br>${h}</p><a class="btn" href="https://hiteach.cc/${u}">試玩${t}</a></li>`).join('')}</ol><p class="note">建議使用電腦或平板。進入時座號必填，訪客可輸入任意數字，姓名不用填。未晉級的同學可互相找伴繼續對戰；連結也放在Google Classroom，供課後複習。</p></div>`:''}
 <div class="shots">${l.im.map(n=>`<button class="shot ${tall.has(n)?'fit':''}" data-n="${n}"><img src="${src(n)}" alt="" loading="lazy">${P[n].t}</button>`).join('')}</div>
 <div class="think"><h3>${l.r[0]}</h3><p>${l.r[1]}</p></div>`;
 const step=j=>{$$('.bar button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));const s=l.s[j];$('#step').innerHTML=`<b>${s[0]}，${s[1]}分鐘</b>${s[2]}`};
