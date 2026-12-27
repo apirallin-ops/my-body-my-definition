@@ -74,15 +74,10 @@ h1 span{display:block;white-space:nowrap}
 #facts b{display:block;color:#e5307c;font-size:clamp(32px,3.6vw,44px);font-weight:900;line-height:1.25}
 
 /* 教學亮點 */
-#idea .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-#idea .open p+p{margin-top:14px}
-#idea .open h2+p{margin-top:18px;font-weight:700;font-size:19px}
-.ask{margin-top:44px;padding-block:28px;border-block:4px solid var(--ink);display:grid;grid-template-columns:.8fr 1.35fr 1.25fr;gap:8px 32px;font-size:clamp(22px,2.3vw,29px);font-weight:900;line-height:1.35;color:var(--red)}
-#idea .goal{margin-top:24px;max-width:46em}
+.ask{margin-top:32px;padding-block:28px;border-block:4px solid var(--ink);display:grid;grid-template-columns:.8fr 1.35fr 1.25fr;gap:8px 32px;font-size:clamp(22px,2.3vw,29px);font-weight:900;line-height:1.35;color:var(--red)}
 #idea .say{border-top:0;margin-top:20px;padding-top:12px}
-.turn{margin-top:48px;padding:clamp(24px,4vw,52px);background:var(--ink);color:#e2d8fb;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(28px,5vw,64px)}
-.turn h3{font-size:clamp(26px,3vw,38px);line-height:1.3;color:#fff;text-wrap:balance}
-.turn p+p{margin-top:14px}
+.turn{margin-top:40px;align-items:center;padding:clamp(24px,4vw,52px);background:var(--ink);color:#e2d8fb;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(28px,5vw,64px)}
+.turn h3{font-size:clamp(24px,2.7vw,34px);line-height:1.3;color:#fff;text-wrap:balance}
 #idea h2 span,.turn h3 span{display:inline-block}
 .turn .vow{grid-column:1/-1;margin-top:8px;padding-top:24px;border-top:2px solid #6b5f92;color:#fff;font-weight:700;font-size:clamp(18px,1.9vw,23px);line-height:1.6}
 
@@ -240,7 +235,7 @@ dialog button{min-width:48px;min-height:48px;padding:0 14px;background:#fff;colo
 dialog button:hover{background:var(--sun)}
 
 @media(max-width:900px){
-#top .wrap,#idea .open,.ask,.turn,#panel .top,#proof .two,#quiz .wrap,.think,.res{grid-template-columns:minmax(0,1fr)}
+#top .wrap,.ask,.turn,#panel .top,#proof .two,#quiz .wrap,.think,.res{grid-template-columns:minmax(0,1fr)}
 #cmp{max-width:440px}
 #facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 #panel .cover{border-right:0;border-bottom:4px solid var(--ink)}#panel .cover img{min-height:0;aspect-ratio:16/9}
@@ -301,26 +296,18 @@ body{font-size:16px}
 
 <main>
 <section id="idea" class="band"><div class="wrap">
-<div class="open">
-<div><h2><span>當一把皮尺，</span><span>量出了身體，</span><span>也量出了不安</span></h2>
-<p>如果一堂原本希望學生更健康的課，卻讓學生更在意自己夠不夠瘦、好不好看，那麼，我們究竟教會了學生什麼？</p></div>
-<div><p>青春期的身體量測，對教師而言是健康數據的蒐集，對部分學生而言，卻可能是一場不願被看見的比較。當數字成為標籤、外貌成為標準，健康教育是否也可能在無意間，強化了我們原本想打破的身體焦慮？因此，我決定重新設計這堂課。</p>
-<p>讓學生拿起皮尺，不是為了證明自己符合誰的標準；拿起畫筆，不是為了畫出別人眼中的完美身材；運用AI，也不是為了生成一個更符合主流審美的自己。而是讓每一位學生，都有機會回答三個問題：</p></div>
-</div>
+<h2><span>當一把皮尺，</span><span>量出了身體，</span><span>也量出了不安</span></h2>
+<p class="lead">因此，我重新設計這堂課，讓每一位學生都有機會回答三個問題。</p>
 <ul class="ask"><li>我是誰？</li><li>我想成為什麼樣的人？</li><li>我願意如何照顧自己？</li></ul>
-<p class="goal">九堂課，從身體意象覺察、身體量測、角色設計、AI動畫、同儕欣賞，到健康探究與AI美學創作，引導學生從被觀看、被比較、被定義的角色，逐步成為能表達自己、尊重他人、為健康做出選擇的主體。</p>
 <div class="say">
-<div><h3>尊重差異</h3><p>109份課後問卷中，87.2%勾選「不以外貌評價」、85.3%勾選「欣賞不同身型」、77.1%勾選「尊重不公開選擇」。這是學生自陳，未實施前測，不推論因果。</p></div>
-<div><h3>以評量修正教學</h3><p>油脂挑戰賽第6題，有班級沒有人答對。我據此檢視題目敘述，提出改題與再檢核規劃。</p></div>
-<div><h3>教師自建AI精靈</h3><p>運用因材網「專屬e度設計師」建立「AI健康美學圖解思辨精靈」，提示詞以ChatGPT協助草擬，經實測並修改約10次，才指派給學生。</p></div>
+<div><h3>87.2%勾選「不以外貌評價」</h3><p>四班109份課後問卷，學生自陳。</p></div>
+<div><h3>有班級沒人答對，老師先檢視題目</h3><p>從答對率看見共同困難，提出改題規劃。</p></div>
+<div><h3>自建AI精靈，改約10次才交給學生</h3><p>引導學生先整理健康知識，再設計與生成。</p></div>
 </div>
 <div class="turn">
 <h3><span>最後需要被重新檢視的，</span><span>竟是老師自己的評分表</span></h3>
-<div><p>我在課堂上告訴學生：「你的身體由你決定，你有權選擇是否公開自己的作品。」然而，我所設計的加分制度，卻讓願意公開的學生獲得較高的分數。當尊重選擇需要付出分數的代價，這還是真正的選擇嗎？</p>
-<p>這個發現，讓我在課後將規則修正為「公開展示」與「書寫創作心得」兩種方式擇一，同等加10分，讓學生不必在保護隱私與爭取成績之間取捨。</p>
-<p>我原本希望透過科技，讓學生學會檢視AI生成的內容；最後，我也學會了檢視自己的教學。每一次未如預期的結果，都成為重新設計教學的起點。</p>
-<p>課程之初，我教學生不讓皮尺定義自己的價值；第九堂課後，我提醒自己，也不能讓評分表替學生決定他們的選擇。AI可以讓一張圖動起來，可以讓健康知識被看見，卻不能替任何一個孩子決定，他應該長成什麼樣子。</p></div>
-<p class="vow">「我的身體，我來定義。」這不只是一堂課的名稱，更是學生應有的權利，也是教師必須在每一項教學設計中，真正實踐的承諾。</p>
+<p>公開展示或書寫創作心得，課後修正為同等加10分。尊重選擇，不該付出分數的代價。</p>
+<p class="vow">「我的身體，我來定義。」是學生應有的權利，也是教師的承諾。</p>
 </div>
 </div></section>
 
