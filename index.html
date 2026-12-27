@@ -152,6 +152,15 @@ h1 span{display:block;white-space:nowrap}
 .games li p{flex:1;margin:4px 0 12px;font-size:15px;line-height:1.55;color:var(--soft)}
 .games .note{margin-top:20px}
 
+.bot{padding:clamp(20px,3vw,32px);border-top:4px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px clamp(24px,4vw,48px);align-items:start}
+.bot>button img{width:100%;border:3px solid var(--ink)}
+.bot>button:hover img{outline:4px solid var(--sun);outline-offset:-4px}
+.bot h3{font-size:clamp(24px,2.6vw,32px)}
+.bot h3+p{margin-top:10px}
+.bot dl{margin-top:18px;border-top:2px solid var(--line)}
+.bot dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:2px solid var(--line)}
+.bot dt{font-weight:900;color:var(--c)}
+
 /* 證據 */
 #proof .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:44px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
@@ -251,12 +260,12 @@ dialog button:hover{background:var(--sun)}
 #panel .cover{border-right:0;border-bottom:4px solid var(--ink)}#panel .cover img{min-height:0;aspect-ratio:16/9}
 #chap{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:170px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}#chap li{scroll-snap-align:start}
 #grid{grid-template-columns:repeat(2,1fr)}.issues{grid-template-columns:repeat(2,1fr)}
-.fix li{grid-template-columns:minmax(0,1fr)}.games ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fix li{grid-template-columns:minmax(0,1fr)}.games ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bot{grid-template-columns:minmax(0,1fr)}.bot>button{max-width:560px}
 #plan{grid-template-columns:repeat(2,minmax(0,1fr))}#plan li:last-child{grid-column:1/-1}
 }
 @media(max-width:600px){
 body{font-size:16px}
-.say,.issues,#expo .row,.ver,#plan{grid-template-columns:minmax(0,1fr)}#plan a{padding:10px 14px}
+.say,.issues,#expo .row,.ver,#plan,.bot dl div{grid-template-columns:minmax(0,1fr)}#plan a{padding:10px 14px}
 #tabs small,#stages{display:none}#tabs button{min-height:54px}
 #verbs a small{display:none}
 #facts{gap:16px}#facts li{padding:12px 14px 14px;font-size:15px;border-radius:18px;box-shadow:5px 5px 0 #1bb5d8}
@@ -505,7 +514,7 @@ const P={};
 77|簡|油脂挑戰賽第6題
 78|課|「課堂小桌遊王」頒獎合影
 79|數|雙精靈協作學習流程圖
-80|數|圖解思辨精靈的輸入引導
+80|數|老師自建圖解思辨精靈的輸入引導
 81|數|905班圖解思辨精靈進度29/31
 82|課|示範與圖解思辨精靈對話
 83|數|HiTeach推播的20種美感風格咒語
@@ -551,8 +560,8 @@ r:['學生不是在念圖，是在說自己懂的事','他們眼神看著全班�
 g8:[[92,'打地鼠','健康體位判斷','個人賽，每場40秒。','aprk257'],[93,'撈魚','飲食選擇：油脂與膽固醇','兩人對戰，每場40秒，勝出者晉級。','xmv5966'],[94,'摘星星','運動迷思','兩人對戰，每場40秒，選出約3人。','ccg9449'],[95,'火箭升空','生活習慣、大腦與飲食','大屏兩人對戰，每場150秒，排出名次。','metfgh3']],
 s:[['登入與規則',5,'確認連線，說明先團體挑戰、再進行小桌遊四大關。'],['四大組闖關',15,'食物與大腦、代謝、步行、油脂，各10題，每題15秒，以大組計分。'],['小桌遊四大關',20,'逐關晉級：打地鼠個人賽，撈魚與摘星星兩人對戰，約3人登上大屏挑戰火箭升空。未晉級的同學可互相找伴，繼續對戰複習。'],['頒獎統整',5,'依火箭升空的最終名次，前三名領獎；全班從一項可執行的健康小改變開始。']],
 r:['排名告訴我誰答得快，錯題告訴我下一步該教什麼','油脂挑戰賽第6題答對率偏低，有班級沒有人答對，其他班也都未過半。當困難不只出現在一個班，教學或題目就需要重新檢視。']},
-{v:'創',g:3,t:'AI健康美學設計師',q:'先理解、再設計、後生成',o:'整理五項健康知識與健康主張，與雙精靈協作完成資訊圖，並查核、比較與發表。',tools:['因材網圖解思辨精靈','e度繪圖精靈','HiTeach推播','Padlet'],c:87,link:'https://canva.link/scau2ymlb2psula',im:[85,83,79,82,84,80],
-s:[['任務說明',3,'相同的健康知識，換一種設計，會影響理解嗎？'],['知識整理',10,'與圖解思辨精靈對話，輸入主題、五項重點與健康主張，不確定就回到原始教材。'],['風格推播',6,'HiTeach推播20種風格咒語，可選用、混搭或自創，再整合成完整提示詞。'],['第一次生圖',8,'到e度繪圖精靈完成第一張資訊圖，這是每個人的基本任務。'],['風格挑戰',7,'保留知識、只換風格。每張加5分，額外最多加10分，不強制參加。'],['查核與發表',11,'核對重點、數字、單位與錯字，選出最佳作品上傳Padlet，說明選擇理由。']],
+{v:'創',g:3,t:'AI健康美學設計師',q:'先理解、再設計、後生成',o:'整理五項健康知識與健康主張，與雙精靈協作完成資訊圖，並查核、比較與發表。',tools:['因材網自建圖解思辨精靈','e度繪圖精靈','HiTeach推播','Padlet'],c:87,link:'https://canva.link/scau2ymlb2psula',im:[85,83,79,82,84,81],bot:80,
+s:[['任務說明',3,'相同的健康知識，換一種設計，會影響理解嗎？'],['知識整理',10,'與老師自建的圖解思辨精靈對話，輸入主題、五項重點與健康主張，不確定就回到原始教材。'],['風格推播',6,'HiTeach推播20種風格咒語，可選用、混搭或自創，再整合成完整提示詞。'],['第一次生圖',8,'到e度繪圖精靈完成第一張資訊圖，這是每個人的基本任務。'],['風格挑戰',7,'保留知識、只換風格。每張加5分，額外最多加10分，不強制參加。'],['查核與發表',11,'核對重點、數字、單位與錯字，選出最佳作品上傳Padlet，說明選擇理由。']],
 r:['漂亮不等於正確','學生對照原始資料，查核專業名詞、數字、因果與適用條件。選哪一張、為什麼選，仍由學生決定。']}];
 
 $('#verbs').innerHTML=L.map((l,i)=>`<a href="#lesson-${i+1}" aria-label="第${i+1}堂 ${l.v}一${l.v}：${l.t}">${l.v}<small>第${i+1}堂</small></a>`).join('');
@@ -597,13 +606,14 @@ box.onkeydown=e=>{if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1
 let cur=0;
 $('#tabs').innerHTML=L.map((l,i)=>`<button role="tab" id="t${i}" aria-controls="panel" style="--c:${S[l.g]}" aria-label="第${i+1}堂 ${l.v}一${l.v}">${l.v}<small>第${i+1}堂</small></button>`).join('');
 const tall=new Set([97,98,10,53,55,56,66,67,79,80,49,50,91,52,51]);
-const lesson=i=>{cur=i;const l=L[i],all=[l.c,...(l.g8||[]).map(g=>g[0]),...l.im];
+const lesson=i=>{cur=i;const l=L[i],all=[l.c,...(l.g8||[]).map(g=>g[0]),...(l.bot?[l.bot]:[]),...l.im];
 $$('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
 const p=$('#panel');p.style.setProperty('--c',S[l.g]);p.setAttribute('aria-labelledby','t'+i);
 p.innerHTML=`<div class="top"><button class="cover" data-n="${l.c}" aria-label="放大：${P[l.c].t}"><img src="${src(l.c)}" alt="${P[l.c].t}"></button>
 <div class="txt"><p class="k">第${i+1}堂 ${l.v}一${l.v}</p><h3>${l.t}</h3><p><b>${l.q}</b></p><p>${l.o}</p><ul class="tools" aria-label="使用工具">${l.tools.map(t=>`<li>${t}</li>`).join('')}</ul>${l.link?`<p><a class="btn" href="${l.link}">開啟Canva簡報</a></p>`:'<p><a class="btn" href="https://padlet.com/shelbylin/90x-ai-s024rovk2h3ks5g7lpb2">開啟Padlet範例</a></p>'}</div></div>
 <div class="flow"><h3>45分鐘怎麼走</h3><div class="bar">${l.s.map((s,j)=>`<button style="--m:${s[1]}" data-s="${j}" aria-label="${s[0]}，${s[1]}分鐘">${s[1]}<small>分鐘</small></button>`).join('')}</div><div id="step" aria-live="polite"></div></div>
 ${l.g8?`<div class="games"><h3>小桌遊四大關，逐關晉級</h3><ol>${l.g8.map(([n,t,s,h,u],k)=>`<li><button data-n="${n}" aria-label="放大：${P[n].t}"><img src="${src(n)}" alt="" loading="lazy"></button><h4><small>第${'一二三四'[k]}關</small>${t}</h4><p><b>${s}</b><br>${h}</p><a class="btn" href="https://hiteach.cc/${u}">試玩${t}</a></li>`).join('')}</ol><p class="note">建議使用電腦或平板。進入時座號必填，訪客可輸入任意數字，姓名不用填。未晉級的同學可互相找伴繼續對戰；連結也放在Google Classroom，供課後複習。</p></div>`:''}
+${l.bot?`<div class="bot"><button data-n="${l.bot}" aria-label="放大：${P[l.bot].t}"><img src="${src(l.bot)}" alt="${P[l.bot].t}" loading="lazy"></button><div><h3>老師自建精靈，改約10次才交給學生</h3><p>運用因材網「專屬e度設計師」建立「AI健康美學圖解思辨精靈」，提示詞以ChatGPT協助草擬，經老師實測修改後才指派。</p><dl><div><dt>雙精靈分工</dt><dd>自建的圖解思辨精靈負責整理與思考，內建的e度繪圖精靈負責生圖。</dd></div><div><dt>三種學習技能</dt><dd>知識整理家、批判思辨家、圖像解說家，由學生選擇。</dd></div><div><dt>實測卡點</dt><dd>提示詞以條列欄位開頭，或寫到「四格漫畫」，繪圖精靈就會追問角色與分鏡。</dd></div><div><dt>老師的調整</dt><dd>改以「請製作一張完整的橫式健康知識資訊圖解海報」開頭，註明不要分鏡，並把句型寫進精靈。</dd></div><div><dt>仍要檢查</dt><dd>指定橫式，實測圖卻是直式。AI不一定照指令完成，學生生成後要自己檢查。</dd></div></dl></div></div>`:''}
 <div class="shots">${l.im.map(n=>`<button class="shot ${tall.has(n)?'fit':''}" data-n="${n}"><img src="${src(n)}" alt="" loading="lazy">${P[n].t}</button>`).join('')}</div>
 <div class="think"><h3>${l.r[0]}</h3><p>${l.r[1]}</p></div>`;
 const step=j=>{$$('.bar button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));const s=l.s[j];$('#step').innerHTML=`<b>${s[0]}，${s[1]}分鐘</b>${s[2]}`};
